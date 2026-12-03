@@ -1,6 +1,6 @@
 /* =========================================================
    MediScript — client-side logic
-   No backend. Data stays in this browser (localStorage).
+   Client-side UI. Persistence can be replaced with a backend later.
    Supports English / Arabic UI switching.
    ========================================================= */
 
@@ -27,13 +27,55 @@
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
       primaryNav: 'Primary',
+      navHome: 'Home',
       navOverview: 'Overview',
       navPrescription: 'Prescription',
       navAccount: 'Account',
+      navHow: 'How it works',
+      navFeatures: 'Features',
       navSteps: 'Steps',
       navForm: 'Form',
       navPreview: 'Preview',
-      localSession: 'Local session',
+      localSession: 'Academic project',
+      homePageTitle: 'MediScript | Home',
+      homeEyebrow: 'King Khalid University · Academic prototype',
+      homeLead:
+        'A clear digital workspace for writing prescriptions, previewing them live, and keeping a personal medicine record.',
+      homeCtaRx: 'Create a prescription',
+      homeCtaAccount: 'Open my account',
+      homeNote: 'Educational prototype — not for real patient care.',
+      homeVisualLabel: 'Digital prescription',
+      homeVisualTitle: 'Patient · Doctor · Medicines',
+      homeVisualSub: 'Live preview · Print · Medicine log',
+      howEyebrow: 'Workflow',
+      howTitle: 'How MediScript works',
+      howCopy:
+        'Four simple steps from patient details to a printable prescription and a personal medicine log.',
+      how1Title: 'Enter patient details',
+      how1Copy: 'Add the patient name, age, gender, and optional medical record number.',
+      how2Title: 'Add doctor information',
+      how2Copy: 'Record the attending physician, specialization, and prescription date.',
+      how3Title: 'List medicines',
+      how3Copy: 'Add each medicine with dosage, frequency, and duration. The preview updates as you type.',
+      how4Title: 'Save, print, and track',
+      how4Copy: 'Save the prescription, print it when ready, and review medicines in your account history.',
+      featEyebrow: 'Capabilities',
+      featTitle: 'What you can do',
+      featCopy: 'Clear forms, bilingual interface, and a guided prescription workflow.',
+      feat1Title: 'Guided prescription form',
+      feat1Copy: 'Three-step entry for patient, doctor, and medicines with inline validation.',
+      feat2Title: 'Live prescription preview',
+      feat2Copy: 'See a printable paper layout update instantly while you fill the form.',
+      feat3Title: 'Personal medicine history',
+      feat3Copy: 'Saved prescriptions sync into your account log. Add, pause, or remove medicines.',
+      feat4Title: 'English & Arabic',
+      feat4Copy: 'Switch language anytime. Arabic uses a full right-to-left layout.',
+      feat5Title: 'Print-ready output',
+      feat5Copy: 'Generate a clean prescription layout ready to print for review or demos.',
+      feat6Title: 'Optional image attach',
+      feat6Copy: 'Attach a PNG or JPG prescription image next to the digital preview for demos.',
+      ctaBandTitle: 'Ready to start?',
+      ctaBandCopy: 'Open the prescription workspace or review medicines in your account.',
       accountEyebrow: 'User account',
       accountTitle: 'My medicine record',
       accountCopy:
@@ -44,7 +86,7 @@
       accountHint: 'No medicines logged yet',
       accountHintActive: 'You have active medicines in your record',
       profileHeading: 'Profile',
-      profileSub: 'Basic account details stored on this device only.',
+      profileSub: 'Basic account details for your MediScript profile.',
       userFullName: 'Full name',
       userEmail: 'Email',
       userPhone: 'Phone',
@@ -53,7 +95,7 @@
       phUserEmail: 'e.g. alex@email.com',
       phUserPhone: 'e.g. 05xxxxxxxx',
       phAllergies: 'e.g. Penicillin',
-      profileNote: 'Educational local profile — not linked to a hospital system',
+      profileNote: 'Educational prototype profile',
       saveProfile: 'Save profile',
       addToLogHeading: 'Add to my medicines',
       addToLogSub: 'Log a medicine you currently take, even without a new prescription.',
@@ -79,7 +121,7 @@
       actionStop: 'Mark stopped',
       actionResume: 'Mark active',
       actionRemove: 'Remove',
-      toastProfileSaved: 'Profile saved on this device',
+      toastProfileSaved: 'Profile saved',
       toastLogAdded: 'Medicine added to your account',
       toastLogUpdated: 'Medicine log updated',
       toastLogRemoved: 'Medicine removed from history',
@@ -89,7 +131,7 @@
       eyebrow: 'New prescription',
       heroTitle: 'Patient prescription entry',
       heroCopy:
-        'Complete the form on the left. The preview on the right updates as you type and can be printed when ready.',
+        'Complete the form step by step. The live preview updates as you type and can be printed when ready.',
       statusLabel: 'Status',
       statusDraft: 'Draft',
       statusProgress: 'In progress',
@@ -102,7 +144,7 @@
       step1Title: 'Patient',
       step1Sub: 'Basic information',
       step2Title: 'Doctor',
-      step2Sub: 'Specialization & license',
+      step2Sub: 'Specialization & date',
       step3Title: 'Medications',
       step3Sub: 'Prescribed treatment',
       formAria: 'Prescription form',
@@ -131,11 +173,9 @@
       doctorSub: 'Add the doctor responsible for this prescription.',
       doctorName: 'Doctor name',
       specialization: 'Specialization',
-      licenseNumber: 'License number',
       prescriptionDate: 'Prescription date',
       phDoctor: 'e.g. Dr. Sarah Adams',
       phSpec: 'e.g. Family Medicine',
-      phLicense: 'e.g. LIC-45892',
       medsHeading: 'Prescribed medications',
       medsSub: 'Add the medication, dosage, frequency, and duration.',
       addMedGroup: 'Add a medicine',
@@ -181,7 +221,7 @@
       toastPatientDoctor: 'Please complete the required patient and doctor fields',
       toastNeedMed: 'Add at least one medicine before saving',
       toastSaving: 'Saving…',
-      toastSaved: 'Prescription saved on this device',
+      toastSaved: 'Prescription saved',
       toastCleared: 'Data cleared',
       toastConfirmClear: 'Clear all prescription data?',
       toastPreparing: 'Preparing…',
@@ -191,7 +231,7 @@
       toastDemo: 'Demo data loaded (placeholder)',
       progressAria: 'Prescription completion {n} percent',
       removeMedAria: 'Remove {name}',
-      pageTitle: 'MediScript | Digital Prescription System',
+      pageTitle: 'MediScript | Prescription',
     },
     ar: {
       skip: 'تخطّي إلى المحتوى',
@@ -200,13 +240,54 @@
       openMenu: 'فتح القائمة',
       closeMenu: 'إغلاق القائمة',
       primaryNav: 'القائمة الرئيسية',
+      navHome: 'الرئيسية',
       navOverview: 'نظرة عامة',
       navPrescription: 'الوصفة',
       navAccount: 'الحساب',
+      navHow: 'طريقة العمل',
+      navFeatures: 'المميزات',
       navSteps: 'الخطوات',
       navForm: 'النموذج',
       navPreview: 'المعاينة',
-      localSession: 'جلسة محلية',
+      localSession: 'مشروع أكاديمي',
+      homePageTitle: 'MediScript | الرئيسية',
+      homeEyebrow: 'جامعة الملك خالد · نموذج أكاديمي',
+      homeLead:
+        'مساحة عمل رقمية واضحة لكتابة الوصفات ومعاينتها مباشرة والاحتفاظ بسجل شخصي للأدوية.',
+      homeCtaRx: 'إنشاء وصفة',
+      homeCtaAccount: 'فتح حسابي',
+      homeNote: 'نموذج تعليمي — غير مخصص للرعاية الطبية الفعلية.',
+      homeVisualLabel: 'وصفة طبية رقمية',
+      homeVisualTitle: 'مريض · طبيب · أدوية',
+      homeVisualSub: 'معاينة مباشرة · طباعة · سجل أدوية',
+      howEyebrow: 'سير العمل',
+      howTitle: 'كيف يعمل MediScript',
+      howCopy: 'أربع خطوات بسيطة من بيانات المريض إلى وصفة قابلة للطباعة وسجل أدوية شخصي.',
+      how1Title: 'إدخال بيانات المريض',
+      how1Copy: 'أضف اسم المريض والعمر والجنس ورقم السجل الطبي اختياريًا.',
+      how2Title: 'إضافة بيانات الطبيب',
+      how2Copy: 'سجّل الطبيب المعالج والتخصص وتاريخ الوصفة.',
+      how3Title: 'قائمة الأدوية',
+      how3Copy: 'أضف كل دواء مع الجرعة والتكرار والمدة. تتحدث المعاينة أثناء الكتابة.',
+      how4Title: 'حفظ وطباعة ومتابعة',
+      how4Copy: 'احفظ الوصفة، اطبعها عند الجاهزية، وراجع الأدوية في سجل حسابك.',
+      featEyebrow: 'القدرات',
+      featTitle: 'ماذا يمكنك أن تفعل',
+      featCopy: 'نماذج واضحة وواجهة ثنائية اللغة وسير عمل موجّه لإنشاء الوصفات.',
+      feat1Title: 'نموذج وصفة موجّه',
+      feat1Copy: 'إدخال بثلاث خطوات للمريض والطبيب والأدوية مع تحقق فوري من الحقول.',
+      feat2Title: 'معاينة مباشرة للوصفة',
+      feat2Copy: 'شاهد تخطيط الورقة القابل للطباعة يتحدث فورًا أثناء تعبئة النموذج.',
+      feat3Title: 'سجل أدوية شخصي',
+      feat3Copy: 'الوصفات المحفوظة تُضاف لسجل الحساب. أضف أو أوقف أو احذف الأدوية.',
+      feat4Title: 'العربية والإنجليزية',
+      feat4Copy: 'بدّل اللغة في أي وقت. العربية تستخدم تخطيطًا كاملًا من اليمين لليسار.',
+      feat5Title: 'إخراج جاهز للطباعة',
+      feat5Copy: 'أنشئ تخطيط وصفة واضحًا جاهزًا للطباعة للمراجعة أو العروض.',
+      feat6Title: 'إرفاق صورة اختياري',
+      feat6Copy: 'أرفق صورة وصفة PNG أو JPG بجانب المعاينة الرقمية للعروض التوضيحية.',
+      ctaBandTitle: 'جاهز للبدء؟',
+      ctaBandCopy: 'افتح مساحة عمل الوصفة أو راجع الأدوية في حسابك.',
       accountEyebrow: 'حساب المستخدم',
       accountTitle: 'سجل أدويتي',
       accountCopy:
@@ -217,7 +298,7 @@
       accountHint: 'لا توجد أدوية مسجّلة بعد',
       accountHintActive: 'لديك أدوية نشطة في سجلك',
       profileHeading: 'الملف الشخصي',
-      profileSub: 'بيانات الحساب الأساسية تُحفظ على هذا الجهاز فقط.',
+      profileSub: 'بيانات الحساب الأساسية لملفك في MediScript.',
       userFullName: 'الاسم الكامل',
       userEmail: 'البريد الإلكتروني',
       userPhone: 'الجوال',
@@ -226,7 +307,7 @@
       phUserEmail: 'مثال: ahmed@email.com',
       phUserPhone: 'مثال: 05xxxxxxxx',
       phAllergies: 'مثال: البنسلين',
-      profileNote: 'ملف تعليمي محلي — غير مرتبط بنظام مستشفى',
+      profileNote: 'ملف تعليمي ضمن النموذج الأكاديمي',
       saveProfile: 'حفظ الملف',
       addToLogHeading: 'إضافة إلى أدويتي',
       addToLogSub: 'سجّل دواءً تتناوله حاليًا حتى بدون وصفة جديدة.',
@@ -252,7 +333,7 @@
       actionStop: 'تعليم كـ موقوف',
       actionResume: 'تعيين كـ نشط',
       actionRemove: 'حذف',
-      toastProfileSaved: 'تم حفظ الملف على هذا الجهاز',
+      toastProfileSaved: 'تم حفظ الملف',
       toastLogAdded: 'تمت إضافة الدواء إلى حسابك',
       toastLogUpdated: 'تم تحديث سجل الأدوية',
       toastLogRemoved: 'تم حذف الدواء من السجل',
@@ -262,7 +343,7 @@
       eyebrow: 'وصفة جديدة',
       heroTitle: 'إدخال وصفة المريض',
       heroCopy:
-        'أكمل النموذج على اليسار. تتحدث المعاينة على اليمين أثناء الكتابة ويمكن طباعتها عند الجاهزية.',
+        'أكمل النموذج خطوة بخطوة. تتحدث المعاينة المباشرة أثناء الكتابة ويمكن طباعتها عند الجاهزية.',
       statusLabel: 'الحالة',
       statusDraft: 'مسودة',
       statusProgress: 'قيد الإكمال',
@@ -275,7 +356,7 @@
       step1Title: 'المريض',
       step1Sub: 'المعلومات الأساسية',
       step2Title: 'الطبيب',
-      step2Sub: 'التخصص والرخصة',
+      step2Sub: 'التخصص والتاريخ',
       step3Title: 'الأدوية',
       step3Sub: 'العلاج الموصوف',
       formAria: 'نموذج الوصفة',
@@ -304,11 +385,9 @@
       doctorSub: 'أضف الطبيب المسؤول عن هذه الوصفة.',
       doctorName: 'اسم الطبيب',
       specialization: 'التخصص',
-      licenseNumber: 'رقم الرخصة',
       prescriptionDate: 'تاريخ الوصفة',
       phDoctor: 'مثال: د. سارة الأحمد',
       phSpec: 'مثال: طب الأسرة',
-      phLicense: 'مثال: LIC-45892',
       medsHeading: 'الأدوية الموصوفة',
       medsSub: 'أضف اسم الدواء والجرعة والتكرار والمدة.',
       addMedGroup: 'إضافة دواء',
@@ -354,7 +433,7 @@
       toastPatientDoctor: 'يرجى إكمال بيانات المريض والطبيب المطلوبة',
       toastNeedMed: 'أضف دواءً واحدًا على الأقل قبل الحفظ',
       toastSaving: 'جاري الحفظ…',
-      toastSaved: 'تم حفظ الوصفة على هذا الجهاز',
+      toastSaved: 'تم حفظ الوصفة',
       toastCleared: 'تم مسح البيانات',
       toastConfirmClear: 'هل تريد مسح كل بيانات الوصفة؟',
       toastPreparing: 'جاري التحضير…',
@@ -364,7 +443,7 @@
       toastDemo: 'تم تحميل بيانات تجريبية',
       progressAria: 'اكتمال الوصفة {n} بالمئة',
       removeMedAria: 'إزالة {name}',
-      pageTitle: 'MediScript | نظام الوصفات الرقمية',
+      pageTitle: 'MediScript | الوصفة',
     },
   };
 
@@ -419,7 +498,6 @@
     'recordNumber',
     'doctorName',
     'specialization',
-    'licenseNumber',
     'prescriptionDate',
   ];
 
@@ -440,7 +518,6 @@
     recordNumber: 'MR-2024-0018',
     doctorName: 'Dr. Sarah Adams',
     specialization: 'Family Medicine',
-    licenseNumber: 'LIC-45892',
   };
 
   function t(key) {
@@ -472,7 +549,9 @@
     const html = document.documentElement;
     html.lang = currentLang;
     html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-    document.title = page === 'account' ? t('accountPageTitle') : t('pageTitle');
+    if (page === 'account') document.title = t('accountPageTitle');
+    else if (page === 'home') document.title = t('homePageTitle');
+    else document.title = t('pageTitle');
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
@@ -510,7 +589,7 @@
     if (page === 'account') {
       renderMedicineLog();
       updateAccountSummary();
-    } else {
+    } else if (page === 'prescription') {
       displayMedicines();
       updatePreview();
     }
@@ -578,7 +657,7 @@
 
     saveMedicineLog();
 
-    // Sync patient name into local profile when empty
+    // Sync patient name into profile when empty
     const profile = loadUserProfile();
     if (meta.patientName && !profile.fullName) {
       profile.fullName = meta.patientName;
@@ -928,22 +1007,29 @@
       });
     });
 
-    if (page === 'prescription') {
-      const sectionIds = ['hero', 'steps', 'workspace', 'previewColumn'];
+    if (page === 'prescription' || page === 'home') {
+      const sectionIds =
+        page === 'home'
+          ? ['homeHero', 'howItWorks', 'features']
+          : ['hero', 'steps', 'workspace', 'previewColumn'];
       const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+      const pageLink =
+        page === 'home'
+          ? document.querySelector('.nav-link[href="index.html"]')
+          : document.querySelector('.nav-link[href="prescription.html"]');
 
       function updateActiveNav() {
         const scrollPos = window.scrollY + 120;
-        let current = 'prescription';
+        let current = sectionIds[0] || '';
         sections.forEach((sec) => {
           if (sec.offsetTop <= scrollPos) current = sec.id;
         });
         document.querySelectorAll('.nav-link[data-section]').forEach((link) => {
           link.classList.toggle('active', link.dataset.section === current);
         });
-        document.querySelectorAll('.nav-link[href="index.html"]').forEach((link) => {
-          link.classList.toggle('active', current === 'hero' || current === 'prescription');
-        });
+        if (pageLink) {
+          pageLink.classList.toggle('active', current === sectionIds[0]);
+        }
         topbar?.classList.toggle('is-scrolled', window.scrollY > 8);
       }
 
@@ -1259,7 +1345,7 @@
     if (page === 'account') {
       initAccountPage();
       applyLanguage(currentLang);
-    } else {
+    } else if (page === 'prescription') {
       bindPrescriptionEvents();
       setupImageUpload();
       load();
@@ -1287,6 +1373,8 @@
         },
         clear: clearAll,
       };
+    } else {
+      applyLanguage(currentLang);
     }
   });
 })();
