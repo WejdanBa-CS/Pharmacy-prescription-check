@@ -3,26 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0d8b8c" />
+  <meta name="theme-color" content="#0f5f5c" />
   <meta name="description" content="MediScript — digital prescription system for creating clear prescriptions in simple steps." />
   <title>MediScript | Digital Prescription System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Skip link for keyboard / screen-reader users -->
   <a class="skip-link" href="#mainContent">Skip to content</a>
 
   <div class="app-shell">
-    <!-- Top navigation (brand + section links + mobile menu) -->
     <header class="topbar" id="topbar">
       <a class="brand-lockup" href="#hero" aria-label="MediScript home">
         <span class="brand-mark" aria-hidden="true">+</span>
         <span>
           <strong>MediScript</strong>
-          <small>Digital Prescription System</small>
+          <small>Prescription workspace</small>
         </span>
       </a>
 
@@ -40,63 +38,75 @@
       </button>
 
       <nav class="main-nav" id="mainNav" aria-label="Primary">
-        <a class="nav-link active" href="#hero" data-section="hero">Home</a>
+        <a class="nav-link active" href="#hero" data-section="hero">Overview</a>
         <a class="nav-link" href="#steps" data-section="steps">Steps</a>
-        <a class="nav-link" href="#workspace" data-section="workspace">Create</a>
+        <a class="nav-link" href="#workspace" data-section="workspace">Form</a>
         <a class="nav-link" href="#previewColumn" data-section="previewColumn">Preview</a>
       </nav>
 
       <div class="topbar-meta">
-        <span class="secure-dot" aria-hidden="true"></span>
-        <span>Local only</span>
-        <span class="divider" aria-hidden="true"></span>
+        <span class="meta-chip">Local session</span>
         <span id="todayLabel">—</span>
       </div>
     </header>
 
     <main class="page-wrap" id="mainContent">
-      <!-- Hero + progress status -->
       <section class="hero-row reveal" id="hero" data-reveal>
-        <div>
-          <div class="eyebrow">DIGITAL PRESCRIPTION SYSTEM</div>
-          <h1>Create a clear prescription<br><span>in simple steps.</span></h1>
-          <p class="hero-copy">Enter the details, review the preview, and print a professional prescription.</p>
+        <div class="hero-copy-block">
+          <p class="eyebrow">New prescription</p>
+          <h1>Patient prescription entry</h1>
+          <p class="hero-copy">Complete the form on the left. The preview on the right updates as you type and can be printed when ready.</p>
         </div>
-        <div class="status-card" aria-live="polite">
+
+        <aside class="status-card" aria-live="polite">
           <div class="status-card-top">
-            <span>Prescription status</span>
+            <span>Status</span>
             <span class="status-pill" id="statusPill">Draft</span>
           </div>
-          <div class="progress-ring" id="progressRing" role="img" aria-label="Prescription completion 0 percent">
-            <div>
+          <div class="progress-block">
+            <div class="progress-meta">
               <strong id="progressValue">0%</strong>
-              <small>complete</small>
+              <span>complete</span>
+            </div>
+            <div
+              class="progress-track"
+              id="progressRing"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+              aria-label="Prescription completion 0 percent"
+            >
+              <span class="progress-fill" id="progressFill"></span>
             </div>
           </div>
           <p id="progressHint">Start by entering patient details</p>
-        </div>
+        </aside>
       </section>
 
-      <!-- Stepper acts as the creation path -->
       <nav class="stepper reveal" id="steps" aria-label="Prescription creation steps" data-reveal>
         <button type="button" class="step active" data-step="1" aria-current="step">
-          <span>1</span><b>Patient details</b><small>Basic information</small>
+          <span>1</span>
+          <b>Patient</b>
+          <small>Basic information</small>
         </button>
         <i aria-hidden="true"></i>
         <button type="button" class="step" data-step="2">
-          <span>2</span><b>Doctor details</b><small>Specialization &amp; license</small>
+          <span>2</span>
+          <b>Doctor</b>
+          <small>Specialization &amp; license</small>
         </button>
         <i aria-hidden="true"></i>
         <button type="button" class="step" data-step="3">
-          <span>3</span><b>Medications</b><small>Prescribed treatment</small>
+          <span>3</span>
+          <b>Medications</b>
+          <small>Prescribed treatment</small>
         </button>
       </nav>
 
       <div class="workspace" id="workspace">
-        <!-- Form column -->
         <section class="form-column reveal" data-reveal aria-label="Prescription form">
           <form id="prescriptionForm" novalidate>
-            <!-- Step 1: Patient -->
             <article class="panel form-panel" data-panel="1" aria-labelledby="patientHeading">
               <div class="panel-heading">
                 <div class="icon-box" aria-hidden="true">P</div>
@@ -141,7 +151,6 @@
               </div>
             </article>
 
-            <!-- Step 2: Doctor -->
             <article class="panel form-panel hidden" data-panel="2" aria-labelledby="doctorHeading">
               <div class="panel-heading">
                 <div class="icon-box" aria-hidden="true">D</div>
@@ -182,7 +191,6 @@
               </div>
             </article>
 
-            <!-- Step 3: Medications -->
             <article class="panel form-panel hidden" data-panel="3" aria-labelledby="medsHeading">
               <div class="panel-heading">
                 <div class="icon-box" aria-hidden="true">Rx</div>
@@ -232,18 +240,15 @@
                 <button type="button" class="primary-btn" id="saveBtn">
                   <span class="btn-label">Save prescription</span>
                   <span class="btn-spinner" aria-hidden="true"></span>
-                  <span aria-hidden="true">✓</span>
                 </button>
               </div>
             </article>
           </form>
         </section>
 
-        <!-- Live preview column -->
         <aside class="preview-column reveal" id="previewColumn" data-reveal aria-label="Live prescription preview">
           <div class="preview-label">
-            <span>Live preview</span>
-            <span class="live-dot" aria-hidden="true"></span>
+            <span>Prescription preview</span>
           </div>
           <article class="prescription-paper" id="prescriptionPaper">
             <div class="paper-header">
@@ -292,7 +297,6 @@
             <button type="button" class="primary-btn" id="printBtn">
               <span class="btn-label">Print prescription</span>
               <span class="btn-spinner" aria-hidden="true"></span>
-              <span aria-hidden="true">↗</span>
             </button>
           </div>
 
@@ -318,9 +322,7 @@
     </main>
   </div>
 
-  <!-- Toast for feedback messages -->
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-
   <script src="script.js"></script>
 </body>
 </html>

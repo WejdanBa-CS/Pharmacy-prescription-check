@@ -191,12 +191,13 @@
     score = Math.min(score, 100);
 
     $('progressValue').textContent = score + '%';
-    $('progressRing').style.background =
-      `conic-gradient(var(--teal) ${score * 3.6}deg, #2a5560 0deg)`;
-    $('progressRing').setAttribute(
-      'aria-label',
-      `Prescription completion ${score} percent`
-    );
+    const fill = $('progressFill');
+    if (fill) fill.style.width = score + '%';
+    const track = $('progressRing');
+    if (track) {
+      track.setAttribute('aria-valuenow', String(score));
+      track.setAttribute('aria-label', `Prescription completion ${score} percent`);
+    }
 
     const pill = $('statusPill');
     pill.classList.remove('is-progress', 'is-ready');
