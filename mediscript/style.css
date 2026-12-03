@@ -145,6 +145,12 @@ a:focus:not(:focus-visible) {
   font-size: 20px;
   font-weight: 500;
   opacity: 0.92;
+  object-fit: cover;
+}
+img.brand-mark {
+  display: block;
+  background: transparent;
+  padding: 0;
 }
 .brand-lockup strong {
   display: block;
@@ -737,6 +743,13 @@ html[dir="rtl"] .brand-lockup { min-width: 160px; }
   width: 28px;
   height: 28px;
   font-size: 16px;
+}
+img.mini-mark {
+  display: block;
+  background: transparent;
+  padding: 0;
+  border-radius: 6px;
+  object-fit: cover;
 }
 .paper-brand strong {
   display: block;
