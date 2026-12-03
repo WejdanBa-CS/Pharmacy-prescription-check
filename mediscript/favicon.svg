@@ -1,22 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="MediScript">
-  <!-- teal badge (upper area) -->
-  <rect x="8" y="4" width="48" height="40" rx="10" fill="#0f5f5c"/>
-  <!-- floating capsule ABOVE hands -->
-  <g transform="translate(32 18) rotate(-20)">
-    <rect x="-12" y="-5" width="24" height="10" rx="5" fill="#ffffff"/>
-    <rect x="0" y="-5" width="12" height="10" rx="5" fill="#5fd0c4"/>
-  </g>
-  <!-- large joined hands, lower half outside badge -->
-  <path fill="#e0b090" d="M6 40c0-4 3-7 7-7 1.4 0 2.7.4 3.7 1.1
-    .9-2.4 3.2-4.1 5.9-4.1h10.8c2.7 0 5 1.7 5.9 4.1 1-.7 2.3-1.1 3.7-1.1
-    4 0 7 3 7 7 0 9-7 15-16.5 15H22.5C13 55 6 49 6 40z"/>
+  <rect width="64" height="64" rx="12" fill="#0f5f5c"/>
+  <!-- joined cupped hands -->
+  <path fill="#e0b090" d="M12 42c0-4.5 3.2-7.5 7.2-7.5 1.5 0 2.9.4 4 1.2
+    1-2.6 3.5-4.4 6.5-4.4h4.6c3 0 5.5 1.8 6.5 4.4 1.1-.8 2.5-1.2 4-1.2
+    4 0 7.2 3 7.2 7.5 0 8.2-6.2 13.5-14.8 13.5H26.8C18.2 55.5 12 50.2 12 42z"/>
+  <!-- finger tips facing viewer, close together -->
   <g fill="#e8bc9c">
-    <rect x="15" y="27" width="4" height="13" rx="2"/>
-    <rect x="20" y="25" width="4" height="14" rx="2"/>
-    <rect x="25" y="24" width="4" height="14.5" rx="2"/>
-    <rect x="30" y="24" width="4" height="14.5" rx="2"/>
-    <rect x="35" y="25" width="4" height="14" rx="2"/>
-    <rect x="40" y="27" width="4" height="13" rx="2"/>
+    <rect x="20" y="28" width="3.4" height="11" rx="1.7"/>
+    <rect x="24.2" y="26.5" width="3.4" height="12" rx="1.7"/>
+    <rect x="28.4" y="25.5" width="3.4" height="12.5" rx="1.7"/>
+    <rect x="32.6" y="25.5" width="3.4" height="12.5" rx="1.7"/>
+    <rect x="36.8" y="26.5" width="3.4" height="12" rx="1.7"/>
+    <rect x="41" y="28" width="3.4" height="11" rx="1.7"/>
+  </g>
+  <!-- capsule medicine in the palms -->
+  <g transform="translate(32 44) rotate(-28)">
+    <rect x="-11" y="-4.5" width="22" height="9" rx="4.5" fill="#ffffff"/>
+    <rect x="0" y="-4.5" width="11" height="9" rx="4.5" fill="#1bc7b7"/>
+    <line x1="0" y1="-4.5" x2="0" y2="4.5" stroke="#0f5f5c" stroke-width="0.6" opacity="0.25"/>
   </g>
 </svg>

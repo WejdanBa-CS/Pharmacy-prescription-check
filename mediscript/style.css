@@ -120,7 +120,6 @@ a:focus:not(:focus-visible) {
   position: sticky;
   top: 0;
   z-index: 40;
-  overflow: visible;
 }
 .topbar.is-scrolled {
   box-shadow: var(--shadow);
@@ -150,13 +149,8 @@ a:focus:not(:focus-visible) {
 }
 img.brand-mark {
   display: block;
-  width: 40px;
-  height: 40px;
   background: transparent;
   padding: 0;
-  border-radius: 0;
-  opacity: 1;
-  overflow: visible;
 }
 .brand-lockup strong {
   display: block;
@@ -752,13 +746,10 @@ html[dir="rtl"] .brand-lockup { min-width: 160px; }
 }
 img.mini-mark {
   display: block;
-  width: 34px;
-  height: 34px;
   background: transparent;
   padding: 0;
-  border-radius: 0;
-  object-fit: contain;
-  opacity: 1;
+  border-radius: 6px;
+  object-fit: cover;
 }
 .paper-brand strong {
   display: block;
