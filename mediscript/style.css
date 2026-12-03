@@ -82,7 +82,30 @@ a:focus:not(:focus-visible) {
   outline: none;
 }
 
-.app-shell { min-height: 100vh; }
+.app-shell {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Large transparent King Khalid University logo watermark */
+.app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("kku-logo.png");
+  background-repeat: no-repeat;
+  background-position: center 38%;
+  background-size: min(980px, 90vw);
+  opacity: 0.14;
+}
+
+.app-shell > * {
+  position: relative;
+  z-index: 1;
+}
 
 /* ---------- Top bar ---------- */
 .topbar {
