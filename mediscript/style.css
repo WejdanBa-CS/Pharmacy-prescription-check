@@ -26,6 +26,11 @@
   --focus: #0f5f5c;
   --transition: 0.18s ease;
   --font: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --font-ar: "IBM Plex Sans Arabic", "Source Sans 3", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+html[lang="ar"] body {
+  font-family: var(--font-ar);
 }
 
 body {
@@ -188,7 +193,7 @@ a:focus:not(:focus-visible) {
   gap: 10px;
   color: var(--muted);
   font-size: 13px;
-  min-width: 160px;
+  min-width: 220px;
   justify-content: flex-end;
 }
 .meta-chip {
@@ -200,6 +205,39 @@ a:focus:not(:focus-visible) {
   font-size: 12px;
   font-weight: 600;
 }
+
+/* Language switcher */
+.lang-switch {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 10px;
+  min-width: 44px;
+  transition: background var(--transition), color var(--transition);
+}
+.lang-btn:hover {
+  background: #f5f8f9;
+  color: var(--ink);
+}
+.lang-btn.active {
+  background: var(--teal);
+  color: #fff;
+}
+
+/* RTL adjustments */
+html[dir="rtl"] .dir-arrow { display: inline-block; transform: scaleX(-1); }
+html[dir="rtl"] .paper-code { text-align: left; }
+html[dir="rtl"] .topbar-meta { justify-content: flex-start; }
+html[dir="rtl"] .brand-lockup { min-width: 160px; }
 
 /* ---------- Page ---------- */
 .page-wrap {
@@ -923,7 +961,9 @@ a:focus:not(:focus-visible) {
   }
   .main-nav.is-open { display: flex; }
   .nav-link { padding: 11px 12px; }
-  .topbar-meta { display: none; }
+  .topbar-meta .meta-chip,
+  .topbar-meta #todayLabel { display: none; }
+  .topbar-meta { min-width: auto; }
 }
 
 @media (max-width: 600px) {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,19 +8,19 @@
   <title>MediScript | Digital Prescription System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <a class="skip-link" href="#mainContent" data-i18n="skip">Skip to content</a>
 
   <div class="app-shell">
     <header class="topbar" id="topbar">
-      <a class="brand-lockup" href="#hero" aria-label="MediScript home">
+      <a class="brand-lockup" href="#hero" data-i18n-aria="brandHomeAria">
         <span class="brand-mark" aria-hidden="true">+</span>
         <span>
           <strong>MediScript</strong>
-          <small>Prescription workspace</small>
+          <small data-i18n="brandSub">Prescription workspace</small>
         </span>
       </a>
 
@@ -30,22 +30,26 @@
         type="button"
         aria-expanded="false"
         aria-controls="mainNav"
-        aria-label="Open menu"
+        data-i18n-aria="openMenu"
       >
         <span class="nav-toggle-bar" aria-hidden="true"></span>
         <span class="nav-toggle-bar" aria-hidden="true"></span>
         <span class="nav-toggle-bar" aria-hidden="true"></span>
       </button>
 
-      <nav class="main-nav" id="mainNav" aria-label="Primary">
-        <a class="nav-link active" href="#hero" data-section="hero">Overview</a>
-        <a class="nav-link" href="#steps" data-section="steps">Steps</a>
-        <a class="nav-link" href="#workspace" data-section="workspace">Form</a>
-        <a class="nav-link" href="#previewColumn" data-section="previewColumn">Preview</a>
+      <nav class="main-nav" id="mainNav" data-i18n-aria="primaryNav">
+        <a class="nav-link active" href="#hero" data-section="hero" data-i18n="navOverview">Overview</a>
+        <a class="nav-link" href="#steps" data-section="steps" data-i18n="navSteps">Steps</a>
+        <a class="nav-link" href="#workspace" data-section="workspace" data-i18n="navForm">Form</a>
+        <a class="nav-link" href="#previewColumn" data-section="previewColumn" data-i18n="navPreview">Preview</a>
       </nav>
 
       <div class="topbar-meta">
-        <span class="meta-chip">Local session</span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="langEn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" id="langAr" data-lang="ar" aria-pressed="false">عربي</button>
+        </div>
+        <span class="meta-chip" data-i18n="localSession">Local session</span>
         <span id="todayLabel">—</span>
       </div>
     </header>
@@ -53,20 +57,20 @@
     <main class="page-wrap" id="mainContent">
       <section class="hero-row reveal" id="hero" data-reveal>
         <div class="hero-copy-block">
-          <p class="eyebrow">New prescription</p>
-          <h1>Patient prescription entry</h1>
-          <p class="hero-copy">Complete the form on the left. The preview on the right updates as you type and can be printed when ready.</p>
+          <p class="eyebrow" data-i18n="eyebrow">New prescription</p>
+          <h1 data-i18n="heroTitle">Patient prescription entry</h1>
+          <p class="hero-copy" data-i18n="heroCopy">Complete the form on the left. The preview on the right updates as you type and can be printed when ready.</p>
         </div>
 
         <aside class="status-card" aria-live="polite">
           <div class="status-card-top">
-            <span>Status</span>
-            <span class="status-pill" id="statusPill">Draft</span>
+            <span data-i18n="statusLabel">Status</span>
+            <span class="status-pill" id="statusPill" data-i18n="statusDraft">Draft</span>
           </div>
           <div class="progress-block">
             <div class="progress-meta">
               <strong id="progressValue">0%</strong>
-              <span>complete</span>
+              <span data-i18n="complete">complete</span>
             </div>
             <div
               class="progress-track"
@@ -75,78 +79,77 @@
               aria-valuemin="0"
               aria-valuemax="100"
               aria-valuenow="0"
-              aria-label="Prescription completion 0 percent"
             >
               <span class="progress-fill" id="progressFill"></span>
             </div>
           </div>
-          <p id="progressHint">Start by entering patient details</p>
+          <p id="progressHint" data-i18n="hintStart">Start by entering patient details</p>
         </aside>
       </section>
 
-      <nav class="stepper reveal" id="steps" aria-label="Prescription creation steps" data-reveal>
+      <nav class="stepper reveal" id="steps" data-i18n-aria="stepsNav" data-reveal>
         <button type="button" class="step active" data-step="1" aria-current="step">
           <span>1</span>
-          <b>Patient</b>
-          <small>Basic information</small>
+          <b data-i18n="step1Title">Patient</b>
+          <small data-i18n="step1Sub">Basic information</small>
         </button>
         <i aria-hidden="true"></i>
         <button type="button" class="step" data-step="2">
           <span>2</span>
-          <b>Doctor</b>
-          <small>Specialization &amp; license</small>
+          <b data-i18n="step2Title">Doctor</b>
+          <small data-i18n="step2Sub">Specialization &amp; license</small>
         </button>
         <i aria-hidden="true"></i>
         <button type="button" class="step" data-step="3">
           <span>3</span>
-          <b>Medications</b>
-          <small>Prescribed treatment</small>
+          <b data-i18n="step3Title">Medications</b>
+          <small data-i18n="step3Sub">Prescribed treatment</small>
         </button>
       </nav>
 
       <div class="workspace" id="workspace">
-        <section class="form-column reveal" data-reveal aria-label="Prescription form">
+        <section class="form-column reveal" data-reveal data-i18n-aria="formAria">
           <form id="prescriptionForm" novalidate>
             <article class="panel form-panel" data-panel="1" aria-labelledby="patientHeading">
               <div class="panel-heading">
                 <div class="icon-box" aria-hidden="true">P</div>
                 <div>
-                  <h2 id="patientHeading">Patient details</h2>
-                  <p>Enter the patient information accurately.</p>
+                  <h2 id="patientHeading" data-i18n="patientHeading">Patient details</h2>
+                  <p data-i18n="patientSub">Enter the patient information accurately.</p>
                 </div>
               </div>
               <div class="field-grid">
                 <label class="field wide" for="patientName">
-                  <span>Patient name <em>*</em></span>
-                  <input id="patientName" name="patientName" type="text" placeholder="e.g. Alex Johnson" autocomplete="name" required />
-                  <small class="error-msg" id="patientNameError">This field is required</small>
-                  <small class="success-msg" id="patientNameSuccess">Looks good</small>
+                  <span><span data-i18n="patientName">Patient name</span> <em>*</em></span>
+                  <input id="patientName" name="patientName" type="text" data-i18n-placeholder="phPatientName" placeholder="e.g. Alex Johnson" autocomplete="name" required />
+                  <small class="error-msg" id="patientNameError" data-i18n="errRequired">This field is required</small>
+                  <small class="success-msg" id="patientNameSuccess" data-i18n="okLooksGood">Looks good</small>
                 </label>
                 <label class="field" for="patientAge">
-                  <span>Age <em>*</em></span>
-                  <input id="patientAge" name="patientAge" type="number" min="0" max="130" placeholder="e.g. 32" inputmode="numeric" required />
-                  <small class="error-msg" id="patientAgeError">Enter a valid age (0–130)</small>
-                  <small class="success-msg" id="patientAgeSuccess">Looks good</small>
+                  <span><span data-i18n="patientAge">Age</span> <em>*</em></span>
+                  <input id="patientAge" name="patientAge" type="number" min="0" max="130" data-i18n-placeholder="phAge" placeholder="e.g. 32" inputmode="numeric" required />
+                  <small class="error-msg" id="patientAgeError" data-i18n="errAge">Enter a valid age (0–130)</small>
+                  <small class="success-msg" id="patientAgeSuccess" data-i18n="okLooksGood">Looks good</small>
                 </label>
                 <label class="field" for="patientGender">
-                  <span>Gender <em>*</em></span>
+                  <span><span data-i18n="patientGender">Gender</span> <em>*</em></span>
                   <select id="patientGender" name="patientGender" required>
-                    <option value="">Select gender</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
+                    <option value="" data-i18n="selectGender">Select gender</option>
+                    <option value="Male" data-i18n="genderMale">Male</option>
+                    <option value="Female" data-i18n="genderFemale">Female</option>
                   </select>
-                  <small class="error-msg" id="patientGenderError">Select gender</small>
-                  <small class="success-msg" id="patientGenderSuccess">Looks good</small>
+                  <small class="error-msg" id="patientGenderError" data-i18n="errGender">Select gender</small>
+                  <small class="success-msg" id="patientGenderSuccess" data-i18n="okLooksGood">Looks good</small>
                 </label>
                 <label class="field wide" for="recordNumber">
-                  <span>Medical record number</span>
-                  <input id="recordNumber" name="recordNumber" type="text" placeholder="e.g. MR-2024-0018" autocomplete="off" />
+                  <span data-i18n="recordNumber">Medical record number</span>
+                  <input id="recordNumber" name="recordNumber" type="text" data-i18n-placeholder="phRecord" placeholder="e.g. MR-2024-0018" autocomplete="off" />
                 </label>
               </div>
               <div class="panel-footer">
-                <span class="required-note"><em>*</em> Required fields</span>
+                <span class="required-note"><em>*</em> <span data-i18n="requiredNote">Required fields</span></span>
                 <button type="button" class="primary-btn next-btn" data-next="2">
-                  Next <span aria-hidden="true">→</span>
+                  <span data-i18n="next">Next</span> <span class="dir-arrow" aria-hidden="true">→</span>
                 </button>
               </div>
             </article>
@@ -155,38 +158,40 @@
               <div class="panel-heading">
                 <div class="icon-box" aria-hidden="true">D</div>
                 <div>
-                  <h2 id="doctorHeading">Doctor details</h2>
-                  <p>Add the doctor responsible for this prescription.</p>
+                  <h2 id="doctorHeading" data-i18n="doctorHeading">Doctor details</h2>
+                  <p data-i18n="doctorSub">Add the doctor responsible for this prescription.</p>
                 </div>
               </div>
               <div class="field-grid">
                 <label class="field wide" for="doctorName">
-                  <span>Doctor name <em>*</em></span>
-                  <input id="doctorName" name="doctorName" type="text" placeholder="e.g. Dr. Sarah Adams" required />
-                  <small class="error-msg" id="doctorNameError">This field is required</small>
-                  <small class="success-msg" id="doctorNameSuccess">Looks good</small>
+                  <span><span data-i18n="doctorName">Doctor name</span> <em>*</em></span>
+                  <input id="doctorName" name="doctorName" type="text" data-i18n-placeholder="phDoctor" placeholder="e.g. Dr. Sarah Adams" required />
+                  <small class="error-msg" id="doctorNameError" data-i18n="errRequired">This field is required</small>
+                  <small class="success-msg" id="doctorNameSuccess" data-i18n="okLooksGood">Looks good</small>
                 </label>
                 <label class="field" for="specialization">
-                  <span>Specialization <em>*</em></span>
-                  <input id="specialization" name="specialization" type="text" placeholder="e.g. Family Medicine" required />
-                  <small class="error-msg" id="specializationError">Enter the specialization</small>
-                  <small class="success-msg" id="specializationSuccess">Looks good</small>
+                  <span><span data-i18n="specialization">Specialization</span> <em>*</em></span>
+                  <input id="specialization" name="specialization" type="text" data-i18n-placeholder="phSpec" placeholder="e.g. Family Medicine" required />
+                  <small class="error-msg" id="specializationError" data-i18n="errSpec">Enter the specialization</small>
+                  <small class="success-msg" id="specializationSuccess" data-i18n="okLooksGood">Looks good</small>
                 </label>
                 <label class="field" for="licenseNumber">
-                  <span>License number</span>
-                  <input id="licenseNumber" name="licenseNumber" type="text" placeholder="e.g. LIC-45892" />
+                  <span data-i18n="licenseNumber">License number</span>
+                  <input id="licenseNumber" name="licenseNumber" type="text" data-i18n-placeholder="phLicense" placeholder="e.g. LIC-45892" />
                 </label>
                 <label class="field" for="prescriptionDate">
-                  <span>Prescription date <em>*</em></span>
+                  <span><span data-i18n="prescriptionDate">Prescription date</span> <em>*</em></span>
                   <input id="prescriptionDate" name="prescriptionDate" type="date" required />
-                  <small class="error-msg" id="prescriptionDateError">Select a date</small>
-                  <small class="success-msg" id="prescriptionDateSuccess">Looks good</small>
+                  <small class="error-msg" id="prescriptionDateError" data-i18n="errDate">Select a date</small>
+                  <small class="success-msg" id="prescriptionDateSuccess" data-i18n="okLooksGood">Looks good</small>
                 </label>
               </div>
               <div class="panel-footer">
-                <button type="button" class="text-btn prev-btn" data-prev="1">← Back</button>
+                <button type="button" class="text-btn prev-btn" data-prev="1">
+                  <span class="dir-arrow back" aria-hidden="true">←</span> <span data-i18n="back">Back</span>
+                </button>
                 <button type="button" class="primary-btn next-btn" data-next="3">
-                  Next <span aria-hidden="true">→</span>
+                  <span data-i18n="next">Next</span> <span class="dir-arrow" aria-hidden="true">→</span>
                 </button>
               </div>
             </article>
@@ -195,50 +200,52 @@
               <div class="panel-heading">
                 <div class="icon-box" aria-hidden="true">Rx</div>
                 <div>
-                  <h2 id="medsHeading">Prescribed medications</h2>
-                  <p>Add the medication, dosage, frequency, and duration.</p>
+                  <h2 id="medsHeading" data-i18n="medsHeading">Prescribed medications</h2>
+                  <p data-i18n="medsSub">Add the medication, dosage, frequency, and duration.</p>
                 </div>
               </div>
-              <div class="medicine-entry" role="group" aria-label="Add a medicine">
+              <div class="medicine-entry" role="group" data-i18n-aria="addMedGroup">
                 <label class="field" for="medicineName">
-                  <span>Medicine name</span>
-                  <input id="medicineName" type="text" placeholder="e.g. Paracetamol" />
+                  <span data-i18n="medicineName">Medicine name</span>
+                  <input id="medicineName" type="text" data-i18n-placeholder="phMedicine" placeholder="e.g. Paracetamol" />
                 </label>
                 <label class="field" for="dosage">
-                  <span>Dosage</span>
-                  <input id="dosage" type="text" placeholder="500 mg" />
+                  <span data-i18n="dosage">Dosage</span>
+                  <input id="dosage" type="text" data-i18n-placeholder="phDosage" placeholder="500 mg" />
                 </label>
                 <label class="field" for="frequency">
-                  <span>Frequency</span>
-                  <input id="frequency" type="text" placeholder="Twice daily" />
+                  <span data-i18n="frequency">Frequency</span>
+                  <input id="frequency" type="text" data-i18n-placeholder="phFrequency" placeholder="Twice daily" />
                 </label>
                 <label class="field" for="duration">
-                  <span>Duration</span>
-                  <input id="duration" type="text" placeholder="7 days" />
+                  <span data-i18n="duration">Duration</span>
+                  <input id="duration" type="text" data-i18n-placeholder="phDuration" placeholder="7 days" />
                 </label>
-                <button type="button" class="add-btn" id="addMedicineBtn">+ Add medicine</button>
+                <button type="button" class="add-btn" id="addMedicineBtn" data-i18n="addMedicine">+ Add medicine</button>
               </div>
               <p class="field-hint" id="medicineHint" aria-live="polite"></p>
               <div class="medicine-table-wrap">
                 <table>
                   <thead>
                     <tr>
-                      <th scope="col">Medicine</th>
-                      <th scope="col">Dosage</th>
-                      <th scope="col">Frequency</th>
-                      <th scope="col">Duration</th>
-                      <th scope="col"><span class="sr-only">Remove</span></th>
+                      <th scope="col" data-i18n="thMedicine">Medicine</th>
+                      <th scope="col" data-i18n="thDosage">Dosage</th>
+                      <th scope="col" data-i18n="thFrequency">Frequency</th>
+                      <th scope="col" data-i18n="thDuration">Duration</th>
+                      <th scope="col"><span class="sr-only" data-i18n="remove">Remove</span></th>
                     </tr>
                   </thead>
                   <tbody id="medicineList">
-                    <tr class="empty-row"><td colspan="5">No medicines added yet</td></tr>
+                    <tr class="empty-row"><td colspan="5" data-i18n="noMeds">No medicines added yet</td></tr>
                   </tbody>
                 </table>
               </div>
               <div class="panel-footer">
-                <button type="button" class="text-btn prev-btn" data-prev="2">← Back</button>
+                <button type="button" class="text-btn prev-btn" data-prev="2">
+                  <span class="dir-arrow back" aria-hidden="true">←</span> <span data-i18n="back">Back</span>
+                </button>
                 <button type="button" class="primary-btn" id="saveBtn">
-                  <span class="btn-label">Save prescription</span>
+                  <span class="btn-label" data-i18n="savePrescription">Save prescription</span>
                   <span class="btn-spinner" aria-hidden="true"></span>
                 </button>
               </div>
@@ -246,9 +253,9 @@
           </form>
         </section>
 
-        <aside class="preview-column reveal" id="previewColumn" data-reveal aria-label="Live prescription preview">
+        <aside class="preview-column reveal" id="previewColumn" data-reveal data-i18n-aria="previewAria">
           <div class="preview-label">
-            <span>Prescription preview</span>
+            <span data-i18n="previewLabel">Prescription preview</span>
           </div>
           <article class="prescription-paper" id="prescriptionPaper">
             <div class="paper-header">
@@ -256,7 +263,7 @@
                 <div class="mini-mark" aria-hidden="true">+</div>
                 <div>
                   <strong>MediScript</strong>
-                  <small>Digital medical prescription</small>
+                  <small data-i18n="paperBrandSub">Digital medical prescription</small>
                 </div>
               </div>
               <div class="paper-code">
@@ -267,35 +274,35 @@
             <div class="paper-rule"></div>
             <div class="paper-patient">
               <div>
-                <small>Patient</small>
-                <strong id="previewPatient">Not specified</strong>
+                <small data-i18n="labelPatient">Patient</small>
+                <strong id="previewPatient" data-i18n="notSpecified">Not specified</strong>
               </div>
               <div>
-                <small>Age / Gender</small>
+                <small data-i18n="labelAgeGender">Age / Gender</small>
                 <strong><span id="previewAge">—</span> <span id="previewGender">—</span></strong>
               </div>
             </div>
             <div class="paper-section">
-              <div class="section-title"><span>Rx</span><b>Prescribed medications</b></div>
+              <div class="section-title"><span>Rx</span><b data-i18n="prescribedMeds">Prescribed medications</b></div>
               <div id="previewMedicines" class="preview-medicines">
-                <div class="paper-empty">Medications will appear here after they are added</div>
+                <div class="paper-empty" data-i18n="medsPlaceholder">Medications will appear here after they are added</div>
               </div>
             </div>
             <div class="paper-doctor">
               <div>
-                <small>Attending physician</small>
-                <strong id="previewDoctor">Not specified</strong>
+                <small data-i18n="attendingPhysician">Attending physician</small>
+                <strong id="previewDoctor" data-i18n="notSpecified">Not specified</strong>
                 <span id="previewSpecialization">—</span>
               </div>
-              <div class="signature-line"><span>Signature</span><i aria-hidden="true"></i></div>
+              <div class="signature-line"><span data-i18n="signature">Signature</span><i aria-hidden="true"></i></div>
             </div>
-            <div class="paper-footer">This prescription was issued electronically by MediScript</div>
+            <div class="paper-footer" data-i18n="paperFooter">This prescription was issued electronically by MediScript</div>
           </article>
 
           <div class="preview-actions">
-            <button type="button" class="outline-btn" id="clearBtn">Clear data</button>
+            <button type="button" class="outline-btn" id="clearBtn" data-i18n="clearData">Clear data</button>
             <button type="button" class="primary-btn" id="printBtn">
-              <span class="btn-label">Print prescription</span>
+              <span class="btn-label" data-i18n="printPrescription">Print prescription</span>
               <span class="btn-spinner" aria-hidden="true"></span>
             </button>
           </div>
@@ -303,21 +310,21 @@
           <label class="upload-box" for="prescriptionImage">
             <span class="upload-icon" aria-hidden="true">↥</span>
             <span>
-              <b>Attach prescription image</b>
-              <small>Optional — PNG or JPG</small>
+              <b data-i18n="attachImage">Attach prescription image</b>
+              <small data-i18n="attachHint">Optional — PNG or JPG</small>
             </span>
             <input type="file" id="prescriptionImage" accept="image/png,image/jpeg,image/jpg" />
           </label>
           <div id="imagePreview" class="uploaded-preview hidden">
-            <img alt="Attached prescription image" />
-            <button type="button" id="removeImage">Remove image</button>
+            <img alt="" data-i18n-alt="attachedImageAlt" />
+            <button type="button" id="removeImage" data-i18n="removeImage">Remove image</button>
           </div>
         </aside>
       </div>
 
       <footer class="app-footer">
         <span>© 2024 MediScript</span>
-        <span>Academic project — Digital prescription system</span>
+        <span data-i18n="footerNote">Academic project — Digital prescription system</span>
       </footer>
     </main>
   </div>
