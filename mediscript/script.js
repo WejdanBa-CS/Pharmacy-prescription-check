@@ -28,10 +28,64 @@
       closeMenu: 'Close menu',
       primaryNav: 'Primary',
       navOverview: 'Overview',
+      navPrescription: 'Prescription',
+      navAccount: 'Account',
       navSteps: 'Steps',
       navForm: 'Form',
       navPreview: 'Preview',
       localSession: 'Local session',
+      accountEyebrow: 'User account',
+      accountTitle: 'My medicine record',
+      accountCopy:
+        'Review your profile and keep a personal log of medicines you take. Saved prescriptions are added here automatically.',
+      medSummary: 'Medicine summary',
+      activeMeds: 'Active',
+      totalMeds: 'Total logged',
+      accountHint: 'No medicines logged yet',
+      accountHintActive: 'You have active medicines in your record',
+      profileHeading: 'Profile',
+      profileSub: 'Basic account details stored on this device only.',
+      userFullName: 'Full name',
+      userEmail: 'Email',
+      userPhone: 'Phone',
+      userAllergies: 'Known allergies',
+      phUserName: 'e.g. Alex Johnson',
+      phUserEmail: 'e.g. alex@email.com',
+      phUserPhone: 'e.g. 05xxxxxxxx',
+      phAllergies: 'e.g. Penicillin',
+      profileNote: 'Educational local profile — not linked to a hospital system',
+      saveProfile: 'Save profile',
+      addToLogHeading: 'Add to my medicines',
+      addToLogSub: 'Log a medicine you currently take, even without a new prescription.',
+      startedAt: 'Started on',
+      goCreateRx: 'Create a prescription',
+      addToLog: 'Add to log',
+      medLogHeading: 'Medicine history',
+      medLogSub: 'All medicines linked to this account, including those saved from prescriptions.',
+      filterAria: 'Filter medicine history',
+      filterAll: 'All',
+      filterActive: 'Active',
+      filterStopped: 'Stopped',
+      loadDemoMeds: 'Load sample medicines',
+      thStarted: 'Started',
+      thSource: 'Source',
+      thStatus: 'Status',
+      actions: 'Actions',
+      emptyLog: 'No medicines in your account yet',
+      statusActive: 'Active',
+      statusStopped: 'Stopped',
+      sourcePrescription: 'Prescription',
+      sourceManual: 'Manual',
+      actionStop: 'Mark stopped',
+      actionResume: 'Mark active',
+      actionRemove: 'Remove',
+      toastProfileSaved: 'Profile saved on this device',
+      toastLogAdded: 'Medicine added to your account',
+      toastLogUpdated: 'Medicine log updated',
+      toastLogRemoved: 'Medicine removed from history',
+      toastNeedLogName: 'Enter a medicine name',
+      toastDemoMeds: 'Sample medicines loaded',
+      accountPageTitle: 'MediScript | Account',
       eyebrow: 'New prescription',
       heroTitle: 'Patient prescription entry',
       heroCopy:
@@ -147,10 +201,64 @@
       closeMenu: 'إغلاق القائمة',
       primaryNav: 'القائمة الرئيسية',
       navOverview: 'نظرة عامة',
+      navPrescription: 'الوصفة',
+      navAccount: 'الحساب',
       navSteps: 'الخطوات',
       navForm: 'النموذج',
       navPreview: 'المعاينة',
       localSession: 'جلسة محلية',
+      accountEyebrow: 'حساب المستخدم',
+      accountTitle: 'سجل أدويتي',
+      accountCopy:
+        'راجع ملفك الشخصي واحتفظ بسجل للأدوية التي تتناولها. تُضاف الوصفات المحفوظة إلى هذا السجل تلقائيًا.',
+      medSummary: 'ملخص الأدوية',
+      activeMeds: 'نشطة',
+      totalMeds: 'إجمالي المسجّل',
+      accountHint: 'لا توجد أدوية مسجّلة بعد',
+      accountHintActive: 'لديك أدوية نشطة في سجلك',
+      profileHeading: 'الملف الشخصي',
+      profileSub: 'بيانات الحساب الأساسية تُحفظ على هذا الجهاز فقط.',
+      userFullName: 'الاسم الكامل',
+      userEmail: 'البريد الإلكتروني',
+      userPhone: 'الجوال',
+      userAllergies: 'الحساسية المعروفة',
+      phUserName: 'مثال: أحمد العتيبي',
+      phUserEmail: 'مثال: ahmed@email.com',
+      phUserPhone: 'مثال: 05xxxxxxxx',
+      phAllergies: 'مثال: البنسلين',
+      profileNote: 'ملف تعليمي محلي — غير مرتبط بنظام مستشفى',
+      saveProfile: 'حفظ الملف',
+      addToLogHeading: 'إضافة إلى أدويتي',
+      addToLogSub: 'سجّل دواءً تتناوله حاليًا حتى بدون وصفة جديدة.',
+      startedAt: 'تاريخ البدء',
+      goCreateRx: 'إنشاء وصفة',
+      addToLog: 'إضافة للسجل',
+      medLogHeading: 'سجل الأدوية',
+      medLogSub: 'جميع الأدوية المرتبطة بهذا الحساب، بما فيها المحفوظة من الوصفات.',
+      filterAria: 'تصفية سجل الأدوية',
+      filterAll: 'الكل',
+      filterActive: 'نشطة',
+      filterStopped: 'موقوفة',
+      loadDemoMeds: 'تحميل أدوية تجريبية',
+      thStarted: 'البدء',
+      thSource: 'المصدر',
+      thStatus: 'الحالة',
+      actions: 'إجراءات',
+      emptyLog: 'لا توجد أدوية في حسابك بعد',
+      statusActive: 'نشط',
+      statusStopped: 'موقوف',
+      sourcePrescription: 'وصفة',
+      sourceManual: 'يدوي',
+      actionStop: 'تعليم كـ موقوف',
+      actionResume: 'تعيين كـ نشط',
+      actionRemove: 'حذف',
+      toastProfileSaved: 'تم حفظ الملف على هذا الجهاز',
+      toastLogAdded: 'تمت إضافة الدواء إلى حسابك',
+      toastLogUpdated: 'تم تحديث سجل الأدوية',
+      toastLogRemoved: 'تم حذف الدواء من السجل',
+      toastNeedLogName: 'أدخل اسم الدواء',
+      toastDemoMeds: 'تم تحميل أدوية تجريبية',
+      accountPageTitle: 'MediScript | الحساب',
       eyebrow: 'وصفة جديدة',
       heroTitle: 'إدخال وصفة المريض',
       heroCopy:
@@ -260,9 +368,49 @@
     },
   };
 
+  const USER_KEY = 'mediscriptUser';
+  const LOG_KEY = 'mediscriptMedicineLog';
+  const page = document.body?.dataset?.page || 'prescription';
+
   let currentLang = localStorage.getItem('mediscriptLang') || 'en';
   let medicines = [];
   let currentStep = 1;
+  let medicineLog = [];
+  let logFilter = 'all';
+
+  // PLACEHOLDER sample medicines for the account page demo
+  const PLACEHOLDER_MED_LOG = [
+    {
+      id: 'demo-1',
+      name: 'Metformin',
+      dosage: '500 mg',
+      frequency: 'Twice daily',
+      duration: 'Ongoing',
+      startedAt: '2024-01-12',
+      status: 'active',
+      source: 'manual',
+    },
+    {
+      id: 'demo-2',
+      name: 'Atorvastatin',
+      dosage: '20 mg',
+      frequency: 'Once daily',
+      duration: 'Ongoing',
+      startedAt: '2024-03-02',
+      status: 'active',
+      source: 'prescription',
+    },
+    {
+      id: 'demo-3',
+      name: 'Amoxicillin',
+      dosage: '500 mg',
+      frequency: 'Three times daily',
+      duration: '7 days',
+      startedAt: '2023-11-18',
+      status: 'stopped',
+      source: 'prescription',
+    },
+  ];
 
   const fields = [
     'patientName',
@@ -324,7 +472,7 @@
     const html = document.documentElement;
     html.lang = currentLang;
     html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
-    document.title = t('pageTitle');
+    document.title = page === 'account' ? t('accountPageTitle') : t('pageTitle');
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
@@ -359,8 +507,85 @@
     }
 
     if ($('todayLabel')) $('todayLabel').textContent = todayLabelText();
-    displayMedicines();
-    updatePreview();
+    if (page === 'account') {
+      renderMedicineLog();
+      updateAccountSummary();
+    } else {
+      displayMedicines();
+      updatePreview();
+    }
+  }
+
+  function uid() {
+    return 'med-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function loadMedicineLog() {
+    try {
+      const raw = localStorage.getItem(LOG_KEY);
+      medicineLog = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(medicineLog)) medicineLog = [];
+    } catch (err) {
+      medicineLog = [];
+    }
+  }
+
+  function saveMedicineLog() {
+    localStorage.setItem(LOG_KEY, JSON.stringify(medicineLog));
+  }
+
+  function loadUserProfile() {
+    try {
+      return JSON.parse(localStorage.getItem(USER_KEY) || '{}') || {};
+    } catch (err) {
+      return {};
+    }
+  }
+
+  function saveUserProfile(profile) {
+    localStorage.setItem(USER_KEY, JSON.stringify(profile));
+  }
+
+  /** Merge prescription medicines into the account medicine history. */
+  function mergePrescriptionIntoLog(rxMedicines, meta = {}) {
+    loadMedicineLog();
+    const startedAt = meta.date || new Date().toISOString().slice(0, 10);
+
+    rxMedicines.forEach((med) => {
+      const name = String(med.name || '').trim();
+      if (!name) return;
+      const existing = medicineLog.find(
+        (item) => item.name.toLowerCase() === name.toLowerCase() && item.status === 'active'
+      );
+      if (existing) {
+        existing.dosage = med.dosage || existing.dosage;
+        existing.frequency = med.frequency || existing.frequency;
+        existing.duration = med.duration || existing.duration;
+        existing.source = 'prescription';
+      } else {
+        medicineLog.unshift({
+          id: uid(),
+          name,
+          dosage: med.dosage || '',
+          frequency: med.frequency || '',
+          duration: med.duration || '',
+          startedAt,
+          status: 'active',
+          source: 'prescription',
+        });
+      }
+    });
+
+    saveMedicineLog();
+
+    // Sync patient name into local profile when empty
+    const profile = loadUserProfile();
+    if (meta.patientName && !profile.fullName) {
+      profile.fullName = meta.patientName;
+      if (meta.patientAge) profile.age = meta.patientAge;
+      if (meta.patientGender) profile.gender = meta.patientGender;
+      saveUserProfile(profile);
+    }
   }
 
   function showToast(message, type = 'default') {
@@ -591,6 +816,12 @@
         savedAt: new Date().toISOString(),
       };
       localStorage.setItem('mediscriptPrescription', JSON.stringify(data));
+      mergePrescriptionIntoLog(medicines, {
+        date: $('prescriptionDate').value,
+        patientName: $('patientName').value.trim(),
+        patientAge: $('patientAge').value.trim(),
+        patientGender: $('patientGender').value,
+      });
       updatePreview();
       setButtonLoading(btn, false);
       showToast(t('toastSaved'), 'success');
@@ -684,7 +915,10 @@
     document.querySelectorAll('.nav-link, .brand-lockup').forEach((link) => {
       link.addEventListener('click', (e) => {
         const href = link.getAttribute('href');
-        if (!href || !href.startsWith('#')) return;
+        if (!href || !href.startsWith('#')) {
+          closeMenu();
+          return;
+        }
         const target = document.querySelector(href);
         if (!target) return;
         e.preventDefault();
@@ -694,23 +928,34 @@
       });
     });
 
-    const sectionIds = ['hero', 'steps', 'workspace', 'previewColumn'];
-    const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
+    if (page === 'prescription') {
+      const sectionIds = ['hero', 'steps', 'workspace', 'previewColumn'];
+      const sections = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
-    function updateActiveNav() {
-      const scrollPos = window.scrollY + 120;
-      let current = sectionIds[0];
-      sections.forEach((sec) => {
-        if (sec.offsetTop <= scrollPos) current = sec.id;
-      });
-      document.querySelectorAll('.nav-link').forEach((link) => {
-        link.classList.toggle('active', link.dataset.section === current);
-      });
-      topbar?.classList.toggle('is-scrolled', window.scrollY > 8);
+      function updateActiveNav() {
+        const scrollPos = window.scrollY + 120;
+        let current = 'prescription';
+        sections.forEach((sec) => {
+          if (sec.offsetTop <= scrollPos) current = sec.id;
+        });
+        document.querySelectorAll('.nav-link[data-section]').forEach((link) => {
+          link.classList.toggle('active', link.dataset.section === current);
+        });
+        document.querySelectorAll('.nav-link[href="index.html"]').forEach((link) => {
+          link.classList.toggle('active', current === 'hero' || current === 'prescription');
+        });
+        topbar?.classList.toggle('is-scrolled', window.scrollY > 8);
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+    } else {
+      window.addEventListener(
+        'scroll',
+        () => topbar?.classList.toggle('is-scrolled', window.scrollY > 8),
+        { passive: true }
+      );
     }
-
-    window.addEventListener('scroll', updateActiveNav, { passive: true });
-    updateActiveNav();
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeMenu();
@@ -766,8 +1011,8 @@
     });
   }
 
-  function bindEvents() {
-    document.querySelectorAll('input, select').forEach((el) => {
+  function bindPrescriptionEvents() {
+    document.querySelectorAll('#prescriptionForm input, #prescriptionForm select').forEach((el) => {
       el.addEventListener('input', () => {
         const field = el.closest('.field');
         field?.classList.remove('invalid');
@@ -829,36 +1074,219 @@
     });
   }
 
+  function updateAccountSummary() {
+    const active = medicineLog.filter((m) => m.status === 'active').length;
+    if ($('activeMedCount')) $('activeMedCount').textContent = String(active);
+    if ($('totalMedCount')) $('totalMedCount').textContent = String(medicineLog.length);
+    if ($('accountHint')) {
+      $('accountHint').textContent = medicineLog.length ? t('accountHintActive') : t('accountHint');
+    }
+  }
+
+  function renderMedicineLog() {
+    const list = $('medicineLogList');
+    if (!list) return;
+
+    const rows = medicineLog.filter((item) => {
+      if (logFilter === 'all') return true;
+      return item.status === logFilter;
+    });
+
+    if (!rows.length) {
+      list.innerHTML = `<tr class="empty-row"><td colspan="8">${escapeHtml(t('emptyLog'))}</td></tr>`;
+      updateAccountSummary();
+      return;
+    }
+
+    list.innerHTML = rows
+      .map((item) => {
+        const started = item.startedAt
+          ? new Date(item.startedAt + 'T00:00:00').toLocaleDateString(localeTag())
+          : '—';
+        const sourceLabel =
+          item.source === 'prescription' ? t('sourcePrescription') : t('sourceManual');
+        const statusLabel = item.status === 'active' ? t('statusActive') : t('statusStopped');
+        const toggleLabel = item.status === 'active' ? t('actionStop') : t('actionResume');
+        const nextStatus = item.status === 'active' ? 'stopped' : 'active';
+
+        return (
+          `<tr data-id="${escapeHtml(item.id)}">` +
+          `<td><b>${escapeHtml(item.name)}</b></td>` +
+          `<td>${escapeHtml(item.dosage || '—')}</td>` +
+          `<td>${escapeHtml(item.frequency || '—')}</td>` +
+          `<td>${escapeHtml(item.duration || '—')}</td>` +
+          `<td>${escapeHtml(started)}</td>` +
+          `<td><span class="source-tag">${escapeHtml(sourceLabel)}</span></td>` +
+          `<td><span class="status-badge ${item.status === 'active' ? 'is-active' : 'is-stopped'}">${escapeHtml(statusLabel)}</span></td>` +
+          `<td><div class="log-actions">` +
+          `<button type="button" data-action="toggle" data-next="${nextStatus}">${escapeHtml(toggleLabel)}</button>` +
+          `<button type="button" class="danger-action" data-action="remove">${escapeHtml(t('actionRemove'))}</button>` +
+          `</div></td>` +
+          `</tr>`
+        );
+      })
+      .join('');
+
+    list.querySelectorAll('button[data-action]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const row = btn.closest('tr');
+        const id = row?.dataset.id;
+        const item = medicineLog.find((m) => m.id === id);
+        if (!item) return;
+
+        if (btn.dataset.action === 'toggle') {
+          item.status = btn.dataset.next;
+          saveMedicineLog();
+          renderMedicineLog();
+          showToast(t('toastLogUpdated'), 'success');
+        }
+
+        if (btn.dataset.action === 'remove') {
+          medicineLog = medicineLog.filter((m) => m.id !== id);
+          saveMedicineLog();
+          renderMedicineLog();
+          showToast(t('toastLogRemoved'), 'success');
+        }
+      });
+    });
+
+    updateAccountSummary();
+  }
+
+  function fillProfileForm() {
+    const profile = loadUserProfile();
+    if ($('userFullName')) $('userFullName').value = profile.fullName || '';
+    if ($('userEmail')) $('userEmail').value = profile.email || '';
+    if ($('userPhone')) $('userPhone').value = profile.phone || '';
+    if ($('userAge')) $('userAge').value = profile.age || '';
+    if ($('userGender')) $('userGender').value = profile.gender || '';
+    if ($('userAllergies')) $('userAllergies').value = profile.allergies || '';
+  }
+
+  function initAccountPage() {
+    loadMedicineLog();
+    fillProfileForm();
+
+    if ($('logStartedAt') && !$('logStartedAt').value) {
+      $('logStartedAt').value = new Date().toISOString().slice(0, 10);
+    }
+
+    $('profileForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const btn = $('saveProfileBtn');
+      setButtonLoading(btn, true, t('toastSaving'));
+      setTimeout(() => {
+        saveUserProfile({
+          fullName: $('userFullName').value.trim(),
+          email: $('userEmail').value.trim(),
+          phone: $('userPhone').value.trim(),
+          age: $('userAge').value.trim(),
+          gender: $('userGender').value,
+          allergies: $('userAllergies').value.trim(),
+        });
+        setButtonLoading(btn, false);
+        showToast(t('toastProfileSaved'), 'success');
+      }, 450);
+    });
+
+    $('logMedicineForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = $('logMedicineName').value.trim();
+      if (!name) {
+        showToast(t('toastNeedLogName'), 'error');
+        return;
+      }
+
+      const btn = $('addLogMedBtn');
+      setButtonLoading(btn, true, t('toastSaving'));
+      setTimeout(() => {
+        medicineLog.unshift({
+          id: uid(),
+          name,
+          dosage: $('logDosage').value.trim(),
+          frequency: $('logFrequency').value.trim(),
+          duration: $('logDuration').value.trim(),
+          startedAt: $('logStartedAt').value || new Date().toISOString().slice(0, 10),
+          status: 'active',
+          source: 'manual',
+        });
+        saveMedicineLog();
+        ['logMedicineName', 'logDosage', 'logFrequency', 'logDuration'].forEach((id) => {
+          if ($(id)) $(id).value = '';
+        });
+        setButtonLoading(btn, false);
+        renderMedicineLog();
+        showToast(t('toastLogAdded'), 'success');
+      }, 400);
+    });
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        logFilter = btn.dataset.filter || 'all';
+        document.querySelectorAll('.filter-btn').forEach((b) => {
+          b.classList.toggle('active', b === btn);
+        });
+        renderMedicineLog();
+      });
+    });
+
+    $('loadDemoMedsBtn')?.addEventListener('click', () => {
+      medicineLog = PLACEHOLDER_MED_LOG.map((item) => ({ ...item, id: uid() }));
+      saveMedicineLog();
+      if (!$('userFullName').value) {
+        saveUserProfile({
+          fullName: 'Alex Johnson',
+          email: 'alex@email.com',
+          phone: '0550000000',
+          age: '32',
+          gender: 'Female',
+          allergies: 'Penicillin',
+        });
+        fillProfileForm();
+      }
+      renderMedicineLog();
+      showToast(t('toastDemoMeds'), 'success');
+    });
+
+    renderMedicineLog();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
-    bindEvents();
     setupLanguageSwitch();
     setupNavigation();
     setupReveal();
-    setupImageUpload();
-    load();
-    applyLanguage(currentLang);
 
-    window.MediScriptDemo = {
-      fills() {
-        Object.entries(PLACEHOLDER_DEMO).forEach(([id, value]) => {
-          if ($(id)) $(id).value = value;
-        });
-        if (!medicines.length) {
-          medicines = [
-            {
-              name: 'Paracetamol',
-              dosage: '500 mg',
-              frequency: 'Twice daily',
-              duration: '7 days',
-            },
-          ];
-        }
-        required.forEach(validateField);
-        displayMedicines();
-        updatePreview();
-        showToast(t('toastDemo'), 'success');
-      },
-      clear: clearAll,
-    };
+    if (page === 'account') {
+      initAccountPage();
+      applyLanguage(currentLang);
+    } else {
+      bindPrescriptionEvents();
+      setupImageUpload();
+      load();
+      applyLanguage(currentLang);
+
+      window.MediScriptDemo = {
+        fills() {
+          Object.entries(PLACEHOLDER_DEMO).forEach(([id, value]) => {
+            if ($(id)) $(id).value = value;
+          });
+          if (!medicines.length) {
+            medicines = [
+              {
+                name: 'Paracetamol',
+                dosage: '500 mg',
+                frequency: 'Twice daily',
+                duration: '7 days',
+              },
+            ];
+          }
+          required.forEach(validateField);
+          displayMedicines();
+          updatePreview();
+          showToast(t('toastDemo'), 'success');
+        },
+        clear: clearAll,
+      };
+    }
   });
 })();

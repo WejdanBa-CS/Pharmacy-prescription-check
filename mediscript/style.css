@@ -988,6 +988,116 @@ html[dir="rtl"] .brand-lockup { min-width: 160px; }
   }
 }
 
+/* ---------- Account page ---------- */
+.account-page .account-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.account-panel { padding: 22px; }
+.log-panel { margin-bottom: 8px; }
+
+.summary-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0 10px;
+}
+.summary-stats div {
+  background: #f8fafb;
+  border: 1px solid #eef2f4;
+  border-radius: 6px;
+  padding: 12px;
+}
+.summary-stats strong {
+  display: block;
+  font-size: 24px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.summary-stats span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.log-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.filter-group {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+}
+.filter-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+}
+.filter-btn:hover { background: #f5f8f9; color: var(--ink); }
+.filter-btn.active {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.status-badge {
+  display: inline-block;
+  border-radius: 4px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.status-badge.is-active {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
+.status-badge.is-stopped {
+  background: #f2f4f7;
+  color: #475467;
+}
+.source-tag {
+  color: var(--muted);
+  font-size: 12px;
+}
+.log-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.log-actions button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #344054;
+}
+.log-actions button:hover {
+  border-color: var(--teal);
+  color: var(--teal);
+  background: var(--teal-soft);
+}
+.log-actions .danger-action:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: var(--danger-bg);
+}
+
+@media (max-width: 900px) {
+  .account-page .account-grid { grid-template-columns: 1fr; }
+}
+
 @media print {
   body { background: #fff; }
   .skip-link,

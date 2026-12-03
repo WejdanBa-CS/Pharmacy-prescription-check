@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f5f5c" />
+  <meta name="description" content="MediScript user account and personal medicine history." />
+  <title>MediScript | Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="account">
+  <a class="skip-link" href="#mainContent" data-i18n="skip">Skip to content</a>
+
+  <div class="app-shell">
+    <header class="topbar" id="topbar">
+      <a class="brand-lockup" href="index.html" data-i18n-aria="brandHomeAria">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>
+          <strong>MediScript</strong>
+          <small data-i18n="brandSub">Prescription workspace</small>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mainNav"
+        data-i18n-aria="openMenu"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" data-i18n-aria="primaryNav">
+        <a class="nav-link" href="index.html" data-i18n="navPrescription">Prescription</a>
+        <a class="nav-link active" href="account.html" data-i18n="navAccount">Account</a>
+      </nav>
+
+      <div class="topbar-meta">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="langEn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" id="langAr" data-lang="ar" aria-pressed="false">عربي</button>
+        </div>
+        <span class="meta-chip" data-i18n="localSession">Local session</span>
+        <span id="todayLabel">—</span>
+      </div>
+    </header>
+
+    <main class="page-wrap account-page" id="mainContent">
+      <section class="hero-row reveal" data-reveal>
+        <div class="hero-copy-block">
+          <p class="eyebrow" data-i18n="accountEyebrow">User account</p>
+          <h1 data-i18n="accountTitle">My medicine record</h1>
+          <p class="hero-copy" data-i18n="accountCopy">Review your profile and keep a personal log of medicines you take. Saved prescriptions are added here automatically.</p>
+        </div>
+        <aside class="status-card account-summary" aria-live="polite">
+          <div class="status-card-top">
+            <span data-i18n="medSummary">Medicine summary</span>
+          </div>
+          <div class="summary-stats">
+            <div>
+              <strong id="activeMedCount">0</strong>
+              <span data-i18n="activeMeds">Active</span>
+            </div>
+            <div>
+              <strong id="totalMedCount">0</strong>
+              <span data-i18n="totalMeds">Total logged</span>
+            </div>
+          </div>
+          <p id="accountHint" data-i18n="accountHint">No medicines logged yet</p>
+        </aside>
+      </section>
+
+      <div class="account-grid">
+        <!-- Profile -->
+        <section class="panel account-panel reveal" data-reveal>
+          <div class="panel-heading">
+            <div class="icon-box" aria-hidden="true">U</div>
+            <div>
+              <h2 data-i18n="profileHeading">Profile</h2>
+              <p data-i18n="profileSub">Basic account details stored on this device only.</p>
+            </div>
+          </div>
+
+          <form id="profileForm" novalidate>
+            <div class="field-grid">
+              <label class="field wide" for="userFullName">
+                <span data-i18n="userFullName">Full name</span>
+                <input id="userFullName" type="text" data-i18n-placeholder="phUserName" placeholder="e.g. Alex Johnson" autocomplete="name" />
+              </label>
+              <label class="field" for="userEmail">
+                <span data-i18n="userEmail">Email</span>
+                <input id="userEmail" type="email" data-i18n-placeholder="phUserEmail" placeholder="e.g. alex@email.com" autocomplete="email" />
+              </label>
+              <label class="field" for="userPhone">
+                <span data-i18n="userPhone">Phone</span>
+                <input id="userPhone" type="tel" data-i18n-placeholder="phUserPhone" placeholder="e.g. 05xxxxxxxx" autocomplete="tel" />
+              </label>
+              <label class="field" for="userAge">
+                <span data-i18n="patientAge">Age</span>
+                <input id="userAge" type="number" min="0" max="130" data-i18n-placeholder="phAge" placeholder="e.g. 32" />
+              </label>
+              <label class="field" for="userGender">
+                <span data-i18n="patientGender">Gender</span>
+                <select id="userGender">
+                  <option value="" data-i18n="selectGender">Select gender</option>
+                  <option value="Male" data-i18n="genderMale">Male</option>
+                  <option value="Female" data-i18n="genderFemale">Female</option>
+                </select>
+              </label>
+              <label class="field wide" for="userAllergies">
+                <span data-i18n="userAllergies">Known allergies</span>
+                <input id="userAllergies" type="text" data-i18n-placeholder="phAllergies" placeholder="e.g. Penicillin" />
+              </label>
+            </div>
+            <div class="panel-footer">
+              <span class="required-note" data-i18n="profileNote">Educational local profile — not linked to a hospital system</span>
+              <button type="submit" class="primary-btn" id="saveProfileBtn">
+                <span class="btn-label" data-i18n="saveProfile">Save profile</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Add medicine to personal log -->
+        <section class="panel account-panel reveal" data-reveal>
+          <div class="panel-heading">
+            <div class="icon-box" aria-hidden="true">+</div>
+            <div>
+              <h2 data-i18n="addToLogHeading">Add to my medicines</h2>
+              <p data-i18n="addToLogSub">Log a medicine you currently take, even without a new prescription.</p>
+            </div>
+          </div>
+
+          <form id="logMedicineForm" novalidate>
+            <div class="field-grid">
+              <label class="field wide" for="logMedicineName">
+                <span data-i18n="medicineName">Medicine name</span>
+                <input id="logMedicineName" type="text" data-i18n-placeholder="phMedicine" placeholder="e.g. Paracetamol" required />
+              </label>
+              <label class="field" for="logDosage">
+                <span data-i18n="dosage">Dosage</span>
+                <input id="logDosage" type="text" data-i18n-placeholder="phDosage" placeholder="500 mg" />
+              </label>
+              <label class="field" for="logFrequency">
+                <span data-i18n="frequency">Frequency</span>
+                <input id="logFrequency" type="text" data-i18n-placeholder="phFrequency" placeholder="Twice daily" />
+              </label>
+              <label class="field" for="logDuration">
+                <span data-i18n="duration">Duration</span>
+                <input id="logDuration" type="text" data-i18n-placeholder="phDuration" placeholder="7 days" />
+              </label>
+              <label class="field" for="logStartedAt">
+                <span data-i18n="startedAt">Started on</span>
+                <input id="logStartedAt" type="date" />
+              </label>
+            </div>
+            <div class="panel-footer">
+              <a class="text-btn" href="index.html" data-i18n="goCreateRx">Create a prescription</a>
+              <button type="submit" class="primary-btn" id="addLogMedBtn">
+                <span class="btn-label" data-i18n="addToLog">Add to log</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- Medicine history -->
+      <section class="panel account-panel log-panel reveal" data-reveal>
+        <div class="panel-heading">
+          <div class="icon-box" aria-hidden="true">Rx</div>
+          <div>
+            <h2 data-i18n="medLogHeading">Medicine history</h2>
+            <p data-i18n="medLogSub">All medicines linked to this account, including those saved from prescriptions.</p>
+          </div>
+        </div>
+
+        <div class="log-toolbar">
+          <div class="filter-group" role="group" data-i18n-aria="filterAria">
+            <button type="button" class="filter-btn active" data-filter="all" data-i18n="filterAll">All</button>
+            <button type="button" class="filter-btn" data-filter="active" data-i18n="filterActive">Active</button>
+            <button type="button" class="filter-btn" data-filter="stopped" data-i18n="filterStopped">Stopped</button>
+          </div>
+          <button type="button" class="outline-btn" id="loadDemoMedsBtn" data-i18n="loadDemoMeds">Load sample medicines</button>
+        </div>
+
+        <div class="medicine-table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="thMedicine">Medicine</th>
+                <th scope="col" data-i18n="thDosage">Dosage</th>
+                <th scope="col" data-i18n="thFrequency">Frequency</th>
+                <th scope="col" data-i18n="thDuration">Duration</th>
+                <th scope="col" data-i18n="thStarted">Started</th>
+                <th scope="col" data-i18n="thSource">Source</th>
+                <th scope="col" data-i18n="thStatus">Status</th>
+                <th scope="col"><span class="sr-only" data-i18n="actions">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="medicineLogList">
+              <tr class="empty-row"><td colspan="8" data-i18n="emptyLog">No medicines in your account yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <span>© 2024 MediScript</span>
+        <span data-i18n="footerNote">Academic project — Digital prescription system</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
