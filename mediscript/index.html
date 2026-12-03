@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f5f5c" />
+  <meta name="description" content="MediScript — digital prescription workspace with live preview, medicine history, and bilingual support." />
+  <title>MediScript | Home</title>
+  <link rel="icon" href="favicon.png" type="image/png" sizes="512x512" />
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#mainContent" data-i18n="skip">Skip to content</a>
+
+  <div class="app-shell">
+    <header class="topbar" id="topbar">
+      <a class="brand-lockup" href="index.html" data-i18n-aria="brandHomeAria">
+        <img class="brand-mark" src="favicon.png" width="32" height="32" alt="" />
+        <span>
+          <strong>MediScript</strong>
+          <small data-i18n="brandSub">Prescription workspace</small>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mainNav"
+        data-i18n-aria="openMenu"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" data-i18n-aria="primaryNav">
+        <a class="nav-link active" href="index.html" data-i18n="navHome">Home</a>
+        <a class="nav-link" href="prescription.html" data-i18n="navPrescription">Prescription</a>
+        <a class="nav-link" href="account.html" data-i18n="navAccount">Account</a>
+        <a class="nav-link" href="#howItWorks" data-section="howItWorks" data-i18n="navHow">How it works</a>
+        <a class="nav-link" href="#features" data-section="features" data-i18n="navFeatures">Features</a>
+      </nav>
+
+      <div class="topbar-meta">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" id="langEn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" id="langAr" data-lang="ar" aria-pressed="false">عربي</button>
+        </div>
+        <span class="meta-chip" data-i18n="localSession">Academic project</span>
+        <span id="todayLabel">—</span>
+      </div>
+    </header>
+
+    <main class="page-wrap home-page" id="mainContent">
+      <section class="home-hero reveal" id="homeHero" data-reveal>
+        <div class="home-hero-copy">
+          <p class="eyebrow" data-i18n="homeEyebrow">King Khalid University · Academic prototype</p>
+          <h1>MediScript</h1>
+          <p class="home-lead" data-i18n="homeLead">A clear digital workspace for writing prescriptions, previewing them live, and keeping a personal medicine record.</p>
+          <div class="home-cta-row">
+            <a class="primary-btn" href="prescription.html" data-i18n="homeCtaRx">Create a prescription</a>
+            <a class="outline-btn" href="account.html" data-i18n="homeCtaAccount">Open my account</a>
+          </div>
+          <p class="home-note" data-i18n="homeNote">Educational prototype — not for real patient care.</p>
+        </div>
+
+        <aside class="home-hero-aside" aria-hidden="true">
+          <div class="home-visual">
+            <img class="home-visual-mark" src="favicon.png" width="96" height="96" alt="" />
+            <div class="home-visual-card">
+              <span data-i18n="homeVisualLabel">Digital prescription</span>
+              <strong data-i18n="homeVisualTitle">Patient · Doctor · Medicines</strong>
+              <small data-i18n="homeVisualSub">Live preview · Print · Medicine log</small>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="home-section reveal" id="howItWorks" data-reveal>
+        <div class="home-section-head">
+          <p class="eyebrow" data-i18n="howEyebrow">Workflow</p>
+          <h2 data-i18n="howTitle">How MediScript works</h2>
+          <p data-i18n="howCopy">Four simple steps from patient details to a printable prescription and a personal medicine log.</p>
+        </div>
+
+        <ol class="how-grid">
+          <li class="how-card">
+            <span class="how-num">1</span>
+            <h3 data-i18n="how1Title">Enter patient details</h3>
+            <p data-i18n="how1Copy">Add the patient name, age, gender, and optional medical record number.</p>
+          </li>
+          <li class="how-card">
+            <span class="how-num">2</span>
+            <h3 data-i18n="how2Title">Add doctor information</h3>
+            <p data-i18n="how2Copy">Record the attending physician, specialization, and prescription date.</p>
+          </li>
+          <li class="how-card">
+            <span class="how-num">3</span>
+            <h3 data-i18n="how3Title">List medicines</h3>
+            <p data-i18n="how3Copy">Add each medicine with dosage, frequency, and duration. The preview updates as you type.</p>
+          </li>
+          <li class="how-card">
+            <span class="how-num">4</span>
+            <h3 data-i18n="how4Title">Save, print, and track</h3>
+            <p data-i18n="how4Copy">Save the prescription, print it when ready, and review medicines in your account history.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="home-section reveal" id="features" data-reveal>
+        <div class="home-section-head">
+          <p class="eyebrow" data-i18n="featEyebrow">Capabilities</p>
+          <h2 data-i18n="featTitle">What you can do</h2>
+          <p data-i18n="featCopy">Clear forms, bilingual interface, and a guided prescription workflow.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-item">
+            <div class="icon-box" aria-hidden="true">Rx</div>
+            <h3 data-i18n="feat1Title">Guided prescription form</h3>
+            <p data-i18n="feat1Copy">Three-step entry for patient, doctor, and medicines with inline validation.</p>
+          </article>
+          <article class="feature-item">
+            <div class="icon-box" aria-hidden="true">Pv</div>
+            <h3 data-i18n="feat2Title">Live prescription preview</h3>
+            <p data-i18n="feat2Copy">See a printable paper layout update instantly while you fill the form.</p>
+          </article>
+          <article class="feature-item">
+            <div class="icon-box" aria-hidden="true">≡</div>
+            <h3 data-i18n="feat3Title">Personal medicine history</h3>
+            <p data-i18n="feat3Copy">Saved prescriptions sync into your account log. Add, pause, or remove medicines.</p>
+          </article>
+          <article class="feature-item">
+            <div class="icon-box" aria-hidden="true">ع</div>
+            <h3 data-i18n="feat4Title">English &amp; Arabic</h3>
+            <p data-i18n="feat4Copy">Switch language anytime. Arabic uses a full right-to-left layout.</p>
+          </article>
+          <article class="feature-item">
+            <div class="icon-box" aria-hidden="true">Pr</div>
+            <h3 data-i18n="feat5Title">Print-ready output</h3>
+            <p data-i18n="feat5Copy">Generate a clean prescription layout ready to print for review or demos.</p>
+          </article>
+          <article class="feature-item">
+            <div class="icon-box" aria-hidden="true">↥</div>
+            <h3 data-i18n="feat6Title">Optional image attach</h3>
+            <p data-i18n="feat6Copy">Attach a PNG or JPG prescription image next to the digital preview for demos.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-cta-band reveal" data-reveal>
+        <div>
+          <h2 data-i18n="ctaBandTitle">Ready to start?</h2>
+          <p data-i18n="ctaBandCopy">Open the prescription workspace or review medicines in your account.</p>
+        </div>
+        <div class="home-cta-row">
+          <a class="primary-btn" href="prescription.html" data-i18n="homeCtaRx">Create a prescription</a>
+          <a class="outline-btn" href="account.html" data-i18n="homeCtaAccount">Open my account</a>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <span>© 2024 MediScript</span>
+        <span data-i18n="footerNote">Academic project — Digital prescription system</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script src="script.js"></script>
+</body>
+</html>
