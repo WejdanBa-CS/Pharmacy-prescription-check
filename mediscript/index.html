@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d8b8c" />
+  <meta name="description" content="MediScript — digital prescription system for creating clear prescriptions in simple steps." />
+  <title>MediScript | Digital Prescription System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard / screen-reader users -->
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <div class="app-shell">
+    <!-- Top navigation (brand + section links + mobile menu) -->
+    <header class="topbar" id="topbar">
+      <a class="brand-lockup" href="#hero" aria-label="MediScript home">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>
+          <strong>MediScript</strong>
+          <small>Digital Prescription System</small>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mainNav"
+        aria-label="Open menu"
+      >
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary">
+        <a class="nav-link active" href="#hero" data-section="hero">Home</a>
+        <a class="nav-link" href="#steps" data-section="steps">Steps</a>
+        <a class="nav-link" href="#workspace" data-section="workspace">Create</a>
+        <a class="nav-link" href="#previewColumn" data-section="previewColumn">Preview</a>
+      </nav>
+
+      <div class="topbar-meta">
+        <span class="secure-dot" aria-hidden="true"></span>
+        <span>Local only</span>
+        <span class="divider" aria-hidden="true"></span>
+        <span id="todayLabel">—</span>
+      </div>
+    </header>
+
+    <main class="page-wrap" id="mainContent">
+      <!-- Hero + progress status -->
+      <section class="hero-row reveal" id="hero" data-reveal>
+        <div>
+          <div class="eyebrow">DIGITAL PRESCRIPTION SYSTEM</div>
+          <h1>Create a clear prescription<br><span>in simple steps.</span></h1>
+          <p class="hero-copy">Enter the details, review the preview, and print a professional prescription.</p>
+        </div>
+        <div class="status-card" aria-live="polite">
+          <div class="status-card-top">
+            <span>Prescription status</span>
+            <span class="status-pill" id="statusPill">Draft</span>
+          </div>
+          <div class="progress-ring" id="progressRing" role="img" aria-label="Prescription completion 0 percent">
+            <div>
+              <strong id="progressValue">0%</strong>
+              <small>complete</small>
+            </div>
+          </div>
+          <p id="progressHint">Start by entering patient details</p>
+        </div>
+      </section>
+
+      <!-- Stepper acts as the creation path -->
+      <nav class="stepper reveal" id="steps" aria-label="Prescription creation steps" data-reveal>
+        <button type="button" class="step active" data-step="1" aria-current="step">
+          <span>1</span><b>Patient details</b><small>Basic information</small>
+        </button>
+        <i aria-hidden="true"></i>
+        <button type="button" class="step" data-step="2">
+          <span>2</span><b>Doctor details</b><small>Specialization &amp; license</small>
+        </button>
+        <i aria-hidden="true"></i>
+        <button type="button" class="step" data-step="3">
+          <span>3</span><b>Medications</b><small>Prescribed treatment</small>
+        </button>
+      </nav>
+
+      <div class="workspace" id="workspace">
+        <!-- Form column -->
+        <section class="form-column reveal" data-reveal aria-label="Prescription form">
+          <form id="prescriptionForm" novalidate>
+            <!-- Step 1: Patient -->
+            <article class="panel form-panel" data-panel="1" aria-labelledby="patientHeading">
+              <div class="panel-heading">
+                <div class="icon-box" aria-hidden="true">P</div>
+                <div>
+                  <h2 id="patientHeading">Patient details</h2>
+                  <p>Enter the patient information accurately.</p>
+                </div>
+              </div>
+              <div class="field-grid">
+                <label class="field wide" for="patientName">
+                  <span>Patient name <em>*</em></span>
+                  <input id="patientName" name="patientName" type="text" placeholder="e.g. Alex Johnson" autocomplete="name" required />
+                  <small class="error-msg" id="patientNameError">This field is required</small>
+                  <small class="success-msg" id="patientNameSuccess">Looks good</small>
+                </label>
+                <label class="field" for="patientAge">
+                  <span>Age <em>*</em></span>
+                  <input id="patientAge" name="patientAge" type="number" min="0" max="130" placeholder="e.g. 32" inputmode="numeric" required />
+                  <small class="error-msg" id="patientAgeError">Enter a valid age (0–130)</small>
+                  <small class="success-msg" id="patientAgeSuccess">Looks good</small>
+                </label>
+                <label class="field" for="patientGender">
+                  <span>Gender <em>*</em></span>
+                  <select id="patientGender" name="patientGender" required>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                  <small class="error-msg" id="patientGenderError">Select gender</small>
+                  <small class="success-msg" id="patientGenderSuccess">Looks good</small>
+                </label>
+                <label class="field wide" for="recordNumber">
+                  <span>Medical record number</span>
+                  <input id="recordNumber" name="recordNumber" type="text" placeholder="e.g. MR-2024-0018" autocomplete="off" />
+                </label>
+              </div>
+              <div class="panel-footer">
+                <span class="required-note"><em>*</em> Required fields</span>
+                <button type="button" class="primary-btn next-btn" data-next="2">
+                  Next <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Step 2: Doctor -->
+            <article class="panel form-panel hidden" data-panel="2" aria-labelledby="doctorHeading">
+              <div class="panel-heading">
+                <div class="icon-box" aria-hidden="true">D</div>
+                <div>
+                  <h2 id="doctorHeading">Doctor details</h2>
+                  <p>Add the doctor responsible for this prescription.</p>
+                </div>
+              </div>
+              <div class="field-grid">
+                <label class="field wide" for="doctorName">
+                  <span>Doctor name <em>*</em></span>
+                  <input id="doctorName" name="doctorName" type="text" placeholder="e.g. Dr. Sarah Adams" required />
+                  <small class="error-msg" id="doctorNameError">This field is required</small>
+                  <small class="success-msg" id="doctorNameSuccess">Looks good</small>
+                </label>
+                <label class="field" for="specialization">
+                  <span>Specialization <em>*</em></span>
+                  <input id="specialization" name="specialization" type="text" placeholder="e.g. Family Medicine" required />
+                  <small class="error-msg" id="specializationError">Enter the specialization</small>
+                  <small class="success-msg" id="specializationSuccess">Looks good</small>
+                </label>
+                <label class="field" for="licenseNumber">
+                  <span>License number</span>
+                  <input id="licenseNumber" name="licenseNumber" type="text" placeholder="e.g. LIC-45892" />
+                </label>
+                <label class="field" for="prescriptionDate">
+                  <span>Prescription date <em>*</em></span>
+                  <input id="prescriptionDate" name="prescriptionDate" type="date" required />
+                  <small class="error-msg" id="prescriptionDateError">Select a date</small>
+                  <small class="success-msg" id="prescriptionDateSuccess">Looks good</small>
+                </label>
+              </div>
+              <div class="panel-footer">
+                <button type="button" class="text-btn prev-btn" data-prev="1">← Back</button>
+                <button type="button" class="primary-btn next-btn" data-next="3">
+                  Next <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Step 3: Medications -->
+            <article class="panel form-panel hidden" data-panel="3" aria-labelledby="medsHeading">
+              <div class="panel-heading">
+                <div class="icon-box" aria-hidden="true">Rx</div>
+                <div>
+                  <h2 id="medsHeading">Prescribed medications</h2>
+                  <p>Add the medication, dosage, frequency, and duration.</p>
+                </div>
+              </div>
+              <div class="medicine-entry" role="group" aria-label="Add a medicine">
+                <label class="field" for="medicineName">
+                  <span>Medicine name</span>
+                  <input id="medicineName" type="text" placeholder="e.g. Paracetamol" />
+                </label>
+                <label class="field" for="dosage">
+                  <span>Dosage</span>
+                  <input id="dosage" type="text" placeholder="500 mg" />
+                </label>
+                <label class="field" for="frequency">
+                  <span>Frequency</span>
+                  <input id="frequency" type="text" placeholder="Twice daily" />
+                </label>
+                <label class="field" for="duration">
+                  <span>Duration</span>
+                  <input id="duration" type="text" placeholder="7 days" />
+                </label>
+                <button type="button" class="add-btn" id="addMedicineBtn">+ Add medicine</button>
+              </div>
+              <p class="field-hint" id="medicineHint" aria-live="polite"></p>
+              <div class="medicine-table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Medicine</th>
+                      <th scope="col">Dosage</th>
+                      <th scope="col">Frequency</th>
+                      <th scope="col">Duration</th>
+                      <th scope="col"><span class="sr-only">Remove</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="medicineList">
+                    <tr class="empty-row"><td colspan="5">No medicines added yet</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="panel-footer">
+                <button type="button" class="text-btn prev-btn" data-prev="2">← Back</button>
+                <button type="button" class="primary-btn" id="saveBtn">
+                  <span class="btn-label">Save prescription</span>
+                  <span class="btn-spinner" aria-hidden="true"></span>
+                  <span aria-hidden="true">✓</span>
+                </button>
+              </div>
+            </article>
+          </form>
+        </section>
+
+        <!-- Live preview column -->
+        <aside class="preview-column reveal" id="previewColumn" data-reveal aria-label="Live prescription preview">
+          <div class="preview-label">
+            <span>Live preview</span>
+            <span class="live-dot" aria-hidden="true"></span>
+          </div>
+          <article class="prescription-paper" id="prescriptionPaper">
+            <div class="paper-header">
+              <div class="paper-brand">
+                <div class="mini-mark" aria-hidden="true">+</div>
+                <div>
+                  <strong>MediScript</strong>
+                  <small>Digital medical prescription</small>
+                </div>
+              </div>
+              <div class="paper-code">
+                #<span id="paperRecord">0000</span>
+                <small id="paperDate">—</small>
+              </div>
+            </div>
+            <div class="paper-rule"></div>
+            <div class="paper-patient">
+              <div>
+                <small>Patient</small>
+                <strong id="previewPatient">Not specified</strong>
+              </div>
+              <div>
+                <small>Age / Gender</small>
+                <strong><span id="previewAge">—</span> <span id="previewGender">—</span></strong>
+              </div>
+            </div>
+            <div class="paper-section">
+              <div class="section-title"><span>Rx</span><b>Prescribed medications</b></div>
+              <div id="previewMedicines" class="preview-medicines">
+                <div class="paper-empty">Medications will appear here after they are added</div>
+              </div>
+            </div>
+            <div class="paper-doctor">
+              <div>
+                <small>Attending physician</small>
+                <strong id="previewDoctor">Not specified</strong>
+                <span id="previewSpecialization">—</span>
+              </div>
+              <div class="signature-line"><span>Signature</span><i aria-hidden="true"></i></div>
+            </div>
+            <div class="paper-footer">This prescription was issued electronically by MediScript</div>
+          </article>
+
+          <div class="preview-actions">
+            <button type="button" class="outline-btn" id="clearBtn">Clear data</button>
+            <button type="button" class="primary-btn" id="printBtn">
+              <span class="btn-label">Print prescription</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+
+          <label class="upload-box" for="prescriptionImage">
+            <span class="upload-icon" aria-hidden="true">↥</span>
+            <span>
+              <b>Attach prescription image</b>
+              <small>Optional — PNG or JPG</small>
+            </span>
+            <input type="file" id="prescriptionImage" accept="image/png,image/jpeg,image/jpg" />
+          </label>
+          <div id="imagePreview" class="uploaded-preview hidden">
+            <img alt="Attached prescription image" />
+            <button type="button" id="removeImage">Remove image</button>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="app-footer">
+        <span>© 2024 MediScript</span>
+        <span>Academic project — Digital prescription system</span>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Toast for feedback messages -->
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
