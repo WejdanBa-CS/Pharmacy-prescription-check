@@ -88,18 +88,18 @@ a:focus:not(:focus-visible) {
   isolation: isolate;
 }
 
-/* Large transparent King Khalid University logo watermark */
+/* Large King Khalid University logo watermark (SVG = no pixelation) */
 .app-shell::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url("kku-logo.png");
+  background-image: url("kku-logo.svg");
   background-repeat: no-repeat;
-  background-position: center 38%;
-  background-size: min(980px, 90vw);
-  opacity: 0.14;
+  background-position: center 36%;
+  background-size: min(1100px, 92vw);
+  opacity: 0.22;
 }
 
 .app-shell > * {
